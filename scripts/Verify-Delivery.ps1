@@ -9,8 +9,8 @@ function Add-Check([string]$Name, [bool]$Ok, [string]$Detail) {
     $checks.Add([pscustomobject]@{ Elemento=$Name; Correcto=$Ok; Detalle=$Detail })
 }
 
-$api = Test-Path (Join-Path $Root 'api\CoopWallet.sln')
-Add-Check 'Solución API' $api 'api/CoopWallet.sln'
+$api = Test-Path (Join-Path $Root 'api\CoopWallet.slnx')
+Add-Check 'Solución API' $api 'api/CoopWallet.slnx'
 
 $mobile = Test-Path (Join-Path $Root 'mobile\gradlew.bat')
 Add-Check 'Proyecto Android' $mobile 'mobile/gradlew.bat'

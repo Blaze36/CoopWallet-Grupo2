@@ -42,8 +42,8 @@ Requisitos: .NET SDK 10.
 
 ```powershell
 cd api
-dotnet restore CoopWallet.sln
-dotnet build CoopWallet.sln
+dotnet restore CoopWallet.slnx
+dotnet build CoopWallet.slnx
 dotnet test CoopWallet.Tests
 dotnet run --project CoopWallet.Api
 ```

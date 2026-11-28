@@ -12,9 +12,15 @@ $jwtKey = [Convert]::ToBase64String($bytes)
 
 @(
     'ASPNETCORE_ENVIRONMENT=Production',
-    'DemoMode=true',
+    'DemoMode__Enabled=true',
     "Jwt__Key=$jwtKey",
-    'ConnectionStrings__DefaultConnection=Data Source=/tmp/coopwallet.db'
+    'Jwt__Issuer=CoopWallet',
+    'Jwt__Audience=CoopWalletClient',
+    'Jwt__AccessTokenMinutes=15',
+    'Database__Path=/tmp/coopwallet.db',
+    'Seed__Enabled=true',
+    'Swagger__Enabled=true',
+    'Cors__AllowedOrigins__0=https://blaze36.github.io'
 ) | Set-Content -Path $OutputFile -Encoding ASCII
 
 Write-Host "Secretos creados en $OutputFile"
