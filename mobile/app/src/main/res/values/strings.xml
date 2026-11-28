@@ -106,4 +106,22 @@
     <string name="hide_password">Ocultar contraseña</string>
     <string name="currency_symbol">$</string>
     <string name="month_short">meses</string>
+    <string name="income">Ingresos</string>
+    <string name="expenses">Gastos</string>
+    <string name="net_balance">Balance neto</string>
+    <string name="period_summary">Resumen del período</string>
+    <string name="movement_count">movimientos</string>
+    <string name="staff_credit_title">Revisión de créditos</string>
+    <string name="staff_credit_body">Consulta solicitudes pendientes y registra decisiones con comentario.</string>
+    <string name="staff_admin_title">Control administrativo</string>
+    <string name="staff_admin_body">Gestiona socios, bloqueos y el reporte global de transacciones.</string>
+    <string name="open_requests">Abrir solicitudes</string>
+    <string name="open_members">Gestionar socios</string>
+    <string name="personal_product_title">Préstamo personal</string>
+    <string name="personal_product_body">Flexibilidad para tus proyectos, con cuotas fijas.</string>
+    <string name="consumer_product_title">Préstamo de consumo</string>
+    <string name="consumer_product_body">Una solución simple para tus necesidades cotidianas.</string>
+    <string name="selected_product">Producto seleccionado</string>
+    <string name="empty_movements_title">Aún no hay movimientos</string>
+    <string name="empty_movements_body">Las transacciones de este período aparecerán aquí.</string>
 </resources>

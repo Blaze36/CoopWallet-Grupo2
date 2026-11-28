@@ -1,7 +1,6 @@
 package com.coopwallet.app.util;
 
 import android.app.Activity;
-import android.text.InputType;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -28,12 +27,12 @@ public final class Ui {
         toolbar.setNavigationOnClickListener(view -> activity.onBackPressed());
     }
     public static void togglePassword(EditText input, TextInputLayout layout) {
-        int type = input.getInputType();
-        boolean showing = (type & InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD) != 0;
-        input.setInputType(InputType.TYPE_CLASS_TEXT | (showing ? InputType.TYPE_TEXT_VARIATION_PASSWORD
-                : InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD));
-        input.setSelection(input.getText() == null ? 0 : input.getText().length());
-        if (layout != null) layout.setEndIconVisible(!showing);
+        input.setInputType(PasswordVisibility.toggleInputType(input.getInputType()));
+        input.setSelection(PasswordVisibility.cursorAtEnd(input.getText()));
+        if (layout != null) {
+            layout.setEndIconMode(TextInputLayout.END_ICON_PASSWORD_TOGGLE);
+            layout.setEndIconVisible(true);
+        }
     }
     public static void setText(TextView view, String value) { view.setText(value == null ? "" : value); }
     public static int color(Activity activity, int id) { return ContextCompat.getColor(activity, id); }

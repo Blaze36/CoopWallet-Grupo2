@@ -166,6 +166,7 @@ public class TransferActivity extends BaseActivity {
     }
 
     private void showOtpStep(TransferDraft draft) {
+        setTransferStep(2);
         binding.stepLabel.setText("Paso 2 de 2 · Confirma tu transferencia");
         binding.detailsCard.setVisibility(View.GONE);
         binding.otpCard.setVisibility(View.VISIBLE);
@@ -175,6 +176,7 @@ public class TransferActivity extends BaseActivity {
     }
 
     private void completed(Movement movement) {
+        setTransferStep(3);
         binding.errorText.setVisibility(View.GONE);
         binding.otpCard.setVisibility(View.GONE);
         binding.successCard.setVisibility(View.VISIBLE);
@@ -189,6 +191,7 @@ public class TransferActivity extends BaseActivity {
     }
 
     private void resetForm() {
+        setTransferStep(1);
         binding.successCard.setVisibility(View.GONE);
         binding.detailsCard.setVisibility(View.VISIBLE);
         binding.otpCard.setVisibility(View.GONE);
@@ -201,6 +204,18 @@ public class TransferActivity extends BaseActivity {
         }
     }
 
+    private void setTransferStep(int step) {
+        boolean first = step >= 1;
+        boolean second = step >= 2;
+        binding.stepOne.setBackgroundResource(first ? R.drawable.bg_step_active : R.drawable.bg_step_inactive);
+        binding.stepOne.setTextColor(getColor(first ? R.color.white : R.color.brand_muted));
+        binding.stepTwo.setBackgroundResource(second ? R.drawable.bg_step_active : R.drawable.bg_step_inactive);
+        binding.stepTwo.setTextColor(getColor(second ? R.color.white : R.color.brand_muted));
+        binding.stepOneLabel.setTextColor(getColor(first ? R.color.teal : R.color.brand_muted));
+        binding.stepTwoLabel.setTextColor(getColor(second ? R.color.teal : R.color.brand_muted));
+        binding.stepLine.setBackgroundResource(second ? R.drawable.bg_step_line_active : R.drawable.bg_step_line);
+    }
+
     private void updateAvailable() {
         if (binding.originSpinner.getSelectedItem() instanceof Account) {
             Account account = (Account) binding.originSpinner.getSelectedItem();
@@ -211,6 +226,7 @@ public class TransferActivity extends BaseActivity {
         binding.progress.setVisibility(loading ? View.VISIBLE : View.GONE);
         binding.requestOtpButton.setEnabled(!loading);
         binding.confirmButton.setEnabled(!loading);
+        binding.cancelButton.setEnabled(!loading);
     }
     private void error(String message) { binding.errorText.setText(message); binding.errorText.setVisibility(View.VISIBLE); }
     private String value(com.google.android.material.textfield.TextInputEditText input) { return input.getText() == null ? "" : input.getText().toString(); }

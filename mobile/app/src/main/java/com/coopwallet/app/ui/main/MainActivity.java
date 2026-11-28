@@ -97,16 +97,22 @@ public class MainActivity extends BaseActivity {
         setMenuVisible(R.id.nav_history, personalRole);
         setMenuVisible(R.id.nav_loans, personalRole);
         setMenuVisible(R.id.nav_requests, !admin);
+        binding.navView.getMenu().setGroupVisible(R.id.group_personal, personalRole);
+        setMenuVisible(R.id.section_personal, personalRole);
+        binding.navView.getMenu().setGroupVisible(R.id.group_credit, !admin);
+        setMenuVisible(R.id.section_credit, !admin);
         binding.navView.getMenu().setGroupVisible(R.id.group_admin, admin);
         binding.navView.getMenu().findItem(R.id.nav_requests).setTitle(official ? "Revisar solicitudes" : getString(R.string.requests));
         binding.navView.getMenu().findItem(R.id.nav_home).setChecked(true);
 
         binding.balanceCard.setVisibility(personalRole ? View.VISIBLE : View.GONE);
         binding.movementsSection.setVisibility(personalRole ? View.VISIBLE : View.GONE);
+        binding.staffCard.setVisibility(personalRole ? View.GONE : View.VISIBLE);
         binding.roleInfo.setVisibility(personalRole ? View.GONE : View.VISIBLE);
-        binding.roleInfo.setText(admin
-                ? "Administra socios, bloqueos y transacciones desde las opciones de abajo."
-                : "Revisa y decide las solicitudes de crédito de los socios.");
+        binding.staffTitle.setText(admin ? R.string.staff_admin_title : R.string.staff_credit_title);
+        binding.roleInfo.setText(admin ? R.string.staff_admin_body : R.string.staff_credit_body);
+        binding.staffIcon.setImageResource(admin ? R.drawable.ic_report : R.drawable.ic_requests);
+        binding.staffAction.setText(admin ? R.string.open_members : R.string.open_requests);
         binding.swipeRefresh.setEnabled(personalRole);
 
         binding.quickTitle.setText(admin ? "Administración" : official ? "Gestión de créditos" : getString(R.string.quick_actions));
@@ -148,6 +154,10 @@ public class MainActivity extends BaseActivity {
         binding.actionRequests.setOnClickListener(view -> launch(RequestsActivity.class));
         binding.actionMembers.setOnClickListener(view -> launch(MembersActivity.class));
         binding.actionReport.setOnClickListener(view -> launch(TransactionsReportActivity.class));
+        binding.staffAction.setOnClickListener(view -> {
+            if (Roles.isAdmin(session.getRole())) launch(MembersActivity.class);
+            else launch(RequestsActivity.class);
+        });
         binding.seeAll.setOnClickListener(view -> launch(MovementsActivity.class));
         binding.balanceVisibility.setOnClickListener(view -> {
             balanceVisible = !balanceVisible;
@@ -190,8 +200,8 @@ public class MainActivity extends BaseActivity {
             if (state.status == UiState.Status.ERROR) binding.errorText.setText(state.error);
             if (state.status == UiState.Status.SUCCESS) {
                 movementAdapter.setItems(state.data.subList(0, Math.min(5, state.data.size())));
-                Ui.visible(binding.emptyText, state.data.isEmpty());
-            } else Ui.visible(binding.emptyText, false);
+                Ui.visible(binding.emptyState, state.data.isEmpty());
+            } else Ui.visible(binding.emptyState, false);
         });
         authViewModel.getLogoutState().observe(this, state -> {
             if (state == null) return;

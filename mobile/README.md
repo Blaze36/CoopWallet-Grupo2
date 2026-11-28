@@ -61,6 +61,7 @@ Si falta alguna variable se genera un release **sin firmar**. `*.jks`, `*.keysto
 - `Administrador`: listado/búsqueda de socios, bloqueo/desbloqueo y reporte agregado de transacciones.
 - Notificaciones locales del sistema y bandeja in-app inmediata después de operaciones exitosas.
 - Desbloqueo con `BiometricPrompt`; permiso de notificaciones solicitado en Android 13+.
+- Interfaz premium con ilustraciones vectoriales originales, tarjetas elevadas, estados vacíos, resumen financiero y navegación según rol.
 - Icono adaptativo, colores de marca, etiquetas de accesibilidad y navegación según rol.
 - La variante debug muestra **Usar demostración** para cargar el socio demo y la URL configurada; las credenciales demo no se incluyen en los recursos de release.
 
@@ -87,7 +88,7 @@ $env:COOPWALLET_API_BASE_URL = 'https://tu-api.example.com/'
 
 También se puede editar en la pantalla de login y se guarda cifrada. Todas las variantes exigen HTTPS; el tráfico cleartext está deshabilitado mediante `network_security_config` y `usesCleartextTraffic=false`.
 
-Los endpoints implementados son los del contrato: autenticación, cuentas/movimientos, transferencias/OTP/comprobante, simulación/solicitudes de préstamo, administración y notificaciones. El mapeador acepta objetos directos o respuestas envueltas en `data`.
+Los endpoints implementados son los del contrato: autenticación, cuentas/movimientos, transferencias/OTP/comprobante, simulación/solicitudes de préstamo, administración y notificaciones. El mapeador acepta arrays JSON crudos, objetos directos y respuestas envueltas en `data`, `items`, `cuentas`, `accounts`, `movimientos`, `transacciones`, `socios`, `solicitudes` o `notificaciones`.
 
 ## Push real (FCM)
 
@@ -113,4 +114,4 @@ Para activarlo:
 
 ## Pruebas
 
-`app\src\test` cubre amortización francesa, tasas/plazos límite, exclusión de comisiones, parseo de montos y unicidad/formato de claves de idempotencia.
+`app\src\test` cubre amortización francesa, tasas/plazos límite, exclusión de comisiones, parseo de montos, unicidad/formato de claves de idempotencia, arrays crudos y payloads envueltos, alias del backend, OTP demo y alternancia/cursor de contraseñas.

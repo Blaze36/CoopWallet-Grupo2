@@ -10,11 +10,13 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.coopwallet.app.R;
 import com.coopwallet.app.data.model.Account;
+import com.coopwallet.app.data.model.Movement;
 import com.coopwallet.app.databinding.ActivityMovementsBinding;
 import com.coopwallet.app.ui.BaseActivity;
 import com.coopwallet.app.ui.adapter.AccountSpinnerAdapter;
 import com.coopwallet.app.ui.adapter.MovementAdapter;
 import com.coopwallet.app.util.DateUtils;
+import com.coopwallet.app.util.Money;
 import com.coopwallet.app.util.Ui;
 import com.coopwallet.app.util.UiState;
 
@@ -101,10 +103,24 @@ public class MovementsActivity extends BaseActivity {
             if (state.status == UiState.Status.ERROR) binding.errorText.setText(state.error);
             if (state.status == UiState.Status.SUCCESS) {
                 adapter.setItems(state.data);
-                Ui.visible(binding.emptyText, state.data.isEmpty());
-            } else Ui.visible(binding.emptyText, false);
+                updateSummary(state.data);
+                Ui.visible(binding.emptyState, state.data.isEmpty());
+            } else Ui.visible(binding.emptyState, false);
         });
     }
+    private void updateSummary(List<Movement> movements) {
+        double income = 0;
+        double expenses = 0;
+        for (Movement movement : movements) {
+            if (MovementAdapter.isCredit(movement)) income += Math.abs(movement.monto);
+            else expenses += Math.abs(movement.monto);
+        }
+        binding.incomeValue.setText(Money.format(income));
+        binding.expenseValue.setText(Money.format(expenses));
+        binding.netValue.setText(Money.format(income - expenses));
+        binding.summaryCount.setText(movements.size() + " " + getString(R.string.movement_count));
+    }
+
     private String text(com.google.android.material.textfield.TextInputEditText input) { return input.getText() == null ? "" : input.getText().toString().trim(); }
     private void showError(String message) { binding.errorText.setText(message); binding.errorText.setVisibility(View.VISIBLE); }
 }

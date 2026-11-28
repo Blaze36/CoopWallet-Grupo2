@@ -56,6 +56,38 @@ public class ApiMapperTest {
         assertEquals("HNL", accounts.get(0).moneda);
     }
 
+    @Test public void accountsAcceptExactLiveRawArrayPayload() {
+        com.google.gson.JsonElement raw = com.google.gson.JsonParser.parseString(
+                "[{\"id\":\"001-000001\",\"numeroCuenta\":\"001-000001\",\"saldo\":4000.0,"
+                        + "\"tipoCuenta\":\"Ahorros\",\"moneda\":\"HNL\","
+                        + "\"accountId\":\"aaaaaaaa-1111-1111-1111-111111111111\"}]");
+        List<Account> accounts = ApiMapper.accounts(raw);
+        assertEquals(1, accounts.size());
+        assertEquals("001-000001", accounts.get(0).id);
+        assertEquals("001-000001", accounts.get(0).numeroCuenta);
+        assertEquals("aaaaaaaa-1111-1111-1111-111111111111", accounts.get(0).accountId);
+        assertEquals(4000.0, accounts.get(0).saldo, 0.001);
+        assertEquals("HNL", accounts.get(0).moneda);
+    }
+
+    @Test public void accountsAcceptWrappedItemsPayload() {
+        com.google.gson.JsonElement wrapped = com.google.gson.JsonParser.parseString(
+                "{\"items\":[{\"id\":\"001-000001\",\"numeroCuenta\":\"001-000001\",\"saldo\":4000.0,"
+                        + "\"tipoCuenta\":\"Ahorros\",\"moneda\":\"HNL\","
+                        + "\"accountId\":\"aaaaaaaa-1111-1111-1111-111111111111\"}]}");
+        List<Account> accounts = ApiMapper.accounts(wrapped);
+        assertEquals(1, accounts.size());
+        assertEquals("001-000001", accounts.get(0).id);
+        assertEquals(4000.0, accounts.get(0).saldo, 0.001);
+    }
+
+    @Test public void movementListsAcceptRawArrays() {
+        com.google.gson.JsonElement raw = com.google.gson.JsonParser.parseString(
+                "[{\"id\":\"m1\",\"monto\":125.50,\"tipo\":\"Deposito\",\"estado\":\"Completada\"}]");
+        assertEquals(1, ApiMapper.movements(raw).size());
+        assertEquals("m1", ApiMapper.movements(raw).get(0).id);
+    }
+
     @Test public void otpResultRetainsTransferIdAndDemoOtp() {
         OtpResult result = ApiMapper.otpResult(json("{\"data\":{\"message\":\"OTP enviado\",\"transferId\":\"tr-123\",\"demoOtp\":\"654321\"}}"));
         assertEquals("OTP enviado", result.message);

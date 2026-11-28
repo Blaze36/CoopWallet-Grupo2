@@ -173,13 +173,19 @@ public final class ApiMapper {
         return user;
     }
 
-    public static List<Account> accounts(JsonObject root) {
+    public static List<Account> accounts(JsonElement element) {
+        if (element == null || !(element.isJsonArray() || element.isJsonObject())) return new ArrayList<>();
+        return element.isJsonArray() ? accounts(element.getAsJsonArray()) : accounts(element.getAsJsonObject());
+    }
+
+    public static List<Account> accounts(JsonArray values) {
         List<Account> result = new ArrayList<>();
-        for (JsonElement element : array(root, "cuentas", "accounts", "items")) {
+        for (JsonElement element : values) {
             if (!element.isJsonObject()) continue;
             JsonObject object = element.getAsJsonObject();
             Account account = new Account();
             account.id = str(object, "id", "cuentaId", "accountId", "numeroCuenta");
+            account.accountId = str(object, "accountId");
             account.numeroCuenta = str(object, "numeroCuenta", "numero_cuenta", "accountNumber", "numero");
             account.saldo = number(object, "saldo", "saldoDisponible", "balance");
             account.tipoCuenta = str(object, "tipoCuenta", "tipo", "accountType");
@@ -193,13 +199,25 @@ public final class ApiMapper {
         return result;
     }
 
-    public static List<Movement> movements(JsonObject root) {
+    public static List<Account> accounts(JsonObject root) {
+        return accounts(array(root, "cuentas", "accounts", "items"));
+    }
+
+    public static List<Movement> movements(JsonElement element) {
+        if (element == null || !(element.isJsonArray() || element.isJsonObject())) return new ArrayList<>();
+        return element.isJsonArray() ? movements(element.getAsJsonArray()) : movements(element.getAsJsonObject());
+    }
+
+    public static List<Movement> movements(JsonArray values) {
         List<Movement> result = new ArrayList<>();
-        for (JsonElement element : array(root, "movimientos", "transacciones", "transactions", "items", "content")) {
-            if (!element.isJsonObject()) continue;
-            result.add(movement(element.getAsJsonObject()));
+        for (JsonElement element : values) {
+            if (element.isJsonObject()) result.add(movement(element.getAsJsonObject()));
         }
         return result;
+    }
+
+    public static List<Movement> movements(JsonObject root) {
+        return movements(array(root, "movimientos", "transacciones", "transactions", "items", "content"));
     }
 
     public static Movement movement(JsonObject object) {
@@ -223,9 +241,14 @@ public final class ApiMapper {
         return movement;
     }
 
-    public static List<Member> members(JsonObject root) {
+    public static List<Member> members(JsonElement element) {
+        if (element == null || !(element.isJsonArray() || element.isJsonObject())) return new ArrayList<>();
+        return element.isJsonArray() ? members(element.getAsJsonArray()) : members(element.getAsJsonObject());
+    }
+
+    public static List<Member> members(JsonArray values) {
         List<Member> result = new ArrayList<>();
-        for (JsonElement element : array(root, "socios", "members", "usuarios", "items", "content")) {
+        for (JsonElement element : values) {
             if (!element.isJsonObject()) continue;
             JsonObject object = element.getAsJsonObject();
             Member member = new Member();
@@ -252,13 +275,25 @@ public final class ApiMapper {
         return result;
     }
 
-    public static List<LoanRequest> loanRequests(JsonObject root) {
+    public static List<Member> members(JsonObject root) {
+        return members(array(root, "socios", "members", "usuarios", "items", "content"));
+    }
+
+    public static List<LoanRequest> loanRequests(JsonElement element) {
+        if (element == null || !(element.isJsonArray() || element.isJsonObject())) return new ArrayList<>();
+        return element.isJsonArray() ? loanRequests(element.getAsJsonArray()) : loanRequests(element.getAsJsonObject());
+    }
+
+    public static List<LoanRequest> loanRequests(JsonArray values) {
         List<LoanRequest> result = new ArrayList<>();
-        for (JsonElement element : array(root, "solicitudes", "prestamos", "loans", "items", "content")) {
-            if (!element.isJsonObject()) continue;
-            result.add(loanRequest(element.getAsJsonObject()));
+        for (JsonElement element : values) {
+            if (element.isJsonObject()) result.add(loanRequest(element.getAsJsonObject()));
         }
         return result;
+    }
+
+    public static List<LoanRequest> loanRequests(JsonObject root) {
+        return loanRequests(array(root, "solicitudes", "prestamos", "loans", "items", "content"));
     }
 
     private static String loanStatus(String value) {
@@ -303,9 +338,14 @@ public final class ApiMapper {
         return quote;
     }
 
-    public static List<NotificationItem> notifications(JsonObject root) {
+    public static List<NotificationItem> notifications(JsonElement element) {
+        if (element == null || !(element.isJsonArray() || element.isJsonObject())) return new ArrayList<>();
+        return element.isJsonArray() ? notifications(element.getAsJsonArray()) : notifications(element.getAsJsonObject());
+    }
+
+    public static List<NotificationItem> notifications(JsonArray values) {
         List<NotificationItem> result = new ArrayList<>();
-        for (JsonElement element : array(root, "notificaciones", "notifications", "items", "content")) {
+        for (JsonElement element : values) {
             if (!element.isJsonObject()) continue;
             JsonObject object = element.getAsJsonObject();
             NotificationItem item = new NotificationItem();
@@ -321,6 +361,10 @@ public final class ApiMapper {
             result.add(item);
         }
         return result;
+    }
+
+    public static List<NotificationItem> notifications(JsonObject root) {
+        return notifications(array(root, "notificaciones", "notifications", "items", "content"));
     }
 
     public static String otpMessage(JsonObject root) {

@@ -43,6 +43,8 @@ public class LoanActivity extends BaseActivity {
             @Override public void onItemSelected(AdapterView<?> parent, View view, int position, long id) { clearQuote(); }
             @Override public void onNothingSelected(AdapterView<?> parent) { }
         });
+        binding.personalProduct.setOnClickListener(view -> selectProduct(0));
+        binding.consumerProduct.setOnClickListener(view -> selectProduct(1));
         binding.simulateButton.setOnClickListener(view -> simulate());
         binding.requestButton.setOnClickListener(view -> confirmRequest());
         binding.requestsButton.setOnClickListener(view -> launch(RequestsActivity.class));
@@ -63,7 +65,28 @@ public class LoanActivity extends BaseActivity {
         int defaultIndex = terms.indexOf(LoanCalculator.defaultTermsFor(type()));
         if (defaultIndex >= 0) binding.termSpinner.setSelection(defaultIndex);
         binding.terms.setText((LoanCalculator.CONSUMO.equals(type()) ? "15%" : "18%") + " anual · Sin comisiones");
+        updateProductSelection();
     }
+
+    private void selectProduct(int position) {
+        if (binding.typeSpinner.getSelectedItemPosition() != position) binding.typeSpinner.setSelection(position);
+        updateProductSelection();
+        clearQuote();
+    }
+
+    private void updateProductSelection() {
+        boolean personal = binding.typeSpinner.getSelectedItemPosition() != 1;
+        float density = getResources().getDisplayMetrics().density;
+        binding.personalProduct.setStrokeColor(getColor(personal ? R.color.teal : R.color.brand_border));
+        binding.personalProduct.setStrokeWidth(Math.round(density * (personal ? 2 : 1)));
+        binding.consumerProduct.setStrokeColor(getColor(personal ? R.color.brand_border : R.color.teal));
+        binding.consumerProduct.setStrokeWidth(Math.round(density * (personal ? 1 : 2)));
+        binding.personalProduct.setContentDescription(getString(R.string.personal_product_title)
+                + (personal ? ", " + getString(R.string.selected_product) : ""));
+        binding.consumerProduct.setContentDescription(getString(R.string.consumer_product_title)
+                + (personal ? "" : ", " + getString(R.string.selected_product)));
+    }
+
     private void clearQuote() { quote = null; binding.resultCard.setVisibility(View.GONE); binding.errorText.setVisibility(View.GONE); }
 
     private void simulate() {

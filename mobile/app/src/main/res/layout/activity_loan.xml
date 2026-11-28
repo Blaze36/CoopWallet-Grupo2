@@ -4,45 +4,94 @@
     android:layout_height="match_parent" android:background="@color/brand_background" android:fillViewport="true">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
         <include android:id="@+id/toolbarInclude" layout="@layout/toolbar" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="18dp">
             <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/brand_primary" app:cardCornerRadius="22dp" app:cardElevation="2dp">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="22dp">
-                    <ImageView android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/bg_soft_gold"
-                        android:padding="8dp" android:src="@drawable/ic_loan" android:contentDescription="@string/loans" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
-                        android:text="Haz realidad tus planes" android:textColor="@color/white" android:textSize="22sp" android:textStyle="bold" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
-                        android:text="Simula tu cuota antes de solicitar." android:textColor="#D7EFEA" android:textSize="14sp" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp"
-                        android:background="@drawable/bg_soft_gold" android:paddingStart="10dp" android:paddingTop="6dp"
-                        android:paddingEnd="10dp" android:paddingBottom="6dp" android:text="@string/loan_prototype"
-                        android:textColor="@color/brand_primary_dark" android:textSize="11sp" android:textStyle="bold" />
-                </LinearLayout>
+                app:cardBackgroundColor="@color/navy" app:cardCornerRadius="26dp" app:cardElevation="5dp">
+                <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:background="@drawable/bg_brand_gradient">
+                    <ImageView android:id="@+id/loanIllustration" android:layout_width="166dp" android:layout_height="166dp"
+                        android:layout_gravity="top|end" android:alpha="0.95"
+                        android:contentDescription="Ilustración de préstamos" android:src="@drawable/illustration_loan" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:padding="22dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PRÉSTAMOS"
+                            android:textColor="@color/gold" android:textSize="11sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                            android:paddingEnd="110dp" android:text="Haz realidad tus planes" android:textColor="@color/white"
+                            android:textSize="23sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                            android:paddingEnd="70dp" android:text="Simula tu cuota antes de solicitar." android:textColor="#D7EFEA" android:textSize="13sp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp"
+                            android:background="@drawable/bg_soft_gold" android:paddingStart="10dp" android:paddingTop="6dp"
+                            android:paddingEnd="10dp" android:paddingBottom="6dp" android:text="@string/loan_prototype"
+                            android:textColor="@color/navy" android:textSize="10sp" android:textStyle="bold" />
+                    </LinearLayout>
+                </FrameLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp"
+                android:text="Elige un producto" android:textColor="@color/brand_ink" android:textSize="19sp" android:textStyle="bold" />
+            <Spinner android:id="@+id/typeSpinner" android:layout_width="0dp" android:layout_height="0dp"
+                android:entries="@array/loan_types" android:visibility="gone" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:baselineAligned="false" android:orientation="horizontal">
+                <com.google.android.material.card.MaterialCardView android:id="@+id/personalProduct"
+                    android:layout_width="0dp" android:layout_height="196dp" android:layout_weight="1" android:layout_marginEnd="7dp"
+                    android:clickable="true" android:focusable="true" app:cardBackgroundColor="@color/brand_surface"
+                    app:cardCornerRadius="22dp" app:cardElevation="2dp" app:strokeColor="@color/teal" app:strokeWidth="2dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:orientation="vertical" android:padding="16dp">
+                        <ImageView android:layout_width="44dp" android:layout_height="44dp" android:background="@drawable/bg_circle_teal"
+                            android:padding="12dp" android:src="@drawable/ic_wallet" android:contentDescription="@string/personal_loan" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                            android:text="@string/personal_product_title" android:textColor="@color/brand_ink" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+                            android:text="18% anual · 6–36 meses" android:textColor="@color/teal" android:textSize="12sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp"
+                            android:text="@string/personal_product_body" android:textColor="@color/brand_muted" android:textSize="11sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.card.MaterialCardView android:id="@+id/consumerProduct"
+                    android:layout_width="0dp" android:layout_height="196dp" android:layout_weight="1" android:layout_marginStart="7dp"
+                    android:clickable="true" android:focusable="true" app:cardBackgroundColor="@color/brand_surface"
+                    app:cardCornerRadius="22dp" app:cardElevation="2dp" app:strokeColor="@color/brand_border" app:strokeWidth="1dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:orientation="vertical" android:padding="16dp">
+                        <ImageView android:layout_width="44dp" android:layout_height="44dp" android:background="@drawable/bg_circle_gold"
+                            android:padding="12dp" android:src="@drawable/ic_loan" android:contentDescription="@string/consumer_loan" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                            android:text="@string/consumer_product_title" android:textColor="@color/brand_ink" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+                            android:text="15% anual · 6–24 meses" android:textColor="@color/warning" android:textSize="12sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp"
+                            android:text="@string/consumer_product_body" android:textColor="@color/brand_muted" android:textSize="11sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
             <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="16dp" app:cardBackgroundColor="@color/brand_surface" app:cardCornerRadius="20dp" app:cardElevation="0dp"
-                app:strokeColor="@color/brand_border" app:strokeWidth="1dp">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/loan_type"
+                android:layout_marginTop="16dp" app:cardBackgroundColor="@color/brand_surface" app:cardCornerRadius="24dp"
+                app:cardElevation="2dp" app:strokeColor="@color/brand_border" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="20dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/term"
                         android:textColor="@color/brand_ink" android:textSize="14sp" android:textStyle="bold" />
-                    <Spinner android:id="@+id/typeSpinner" android:layout_width="match_parent" android:layout_height="50dp"
-                        android:layout_marginTop="6dp" android:background="@drawable/bg_input" android:padding="12dp" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
-                        android:text="@string/term" android:textColor="@color/brand_ink" android:textSize="14sp" android:textStyle="bold" />
                     <Spinner android:id="@+id/termSpinner" android:layout_width="match_parent" android:layout_height="50dp"
-                        android:layout_marginTop="6dp" android:background="@drawable/bg_input" android:padding="12dp"
+                        android:layout_marginTop="8dp" android:background="@drawable/bg_input" android:padding="14dp"
                         android:contentDescription="@string/term" />
-                    <com.google.android.material.textfield.TextInputLayout android:id="@+id/amountLayout" style="@style/Widget.CoopWallet.Input"
-                        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:hint="@string/amount" app:prefixText="$ ">
-                        <com.google.android.material.textfield.TextInputEditText android:id="@+id/amount" android:layout_width="match_parent"
-                            android:layout_height="wrap_content" android:inputType="numberDecimal" android:maxLines="1" />
+                    <com.google.android.material.textfield.TextInputLayout android:id="@+id/amountLayout"
+                        style="@style/Widget.CoopWallet.Input" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp" android:hint="@string/amount" app:prefixText="$ ">
+                        <com.google.android.material.textfield.TextInputEditText android:id="@+id/amount"
+                            android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:maxLines="1" />
                     </com.google.android.material.textfield.TextInputLayout>
                     <TextView android:id="@+id/terms" android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp" android:text="18% anual · sin comisiones" android:textColor="@color/brand_primary" android:textSize="14sp" android:textStyle="bold" />
-                    <com.google.android.material.button.MaterialButton android:id="@+id/simulateButton" style="@style/Widget.CoopWallet.Button"
-                        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="@string/simulate" app:icon="@drawable/ic_loan" />
+                        android:layout_marginTop="8dp" android:text="18% anual · Sin comisiones" android:textColor="@color/teal"
+                        android:textSize="14sp" android:textStyle="bold" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/simulateButton"
+                        style="@style/Widget.CoopWallet.Button" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp" android:text="@string/simulate" app:icon="@drawable/ic_loan" />
                     <ProgressBar android:id="@+id/progress" android:layout_width="26dp" android:layout_height="26dp"
                         android:layout_gravity="center_horizontal" android:layout_marginTop="12dp" android:visibility="gone" />
                     <TextView android:id="@+id/errorText" android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -51,32 +100,45 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView android:id="@+id/resultCard" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="16dp" android:visibility="gone" app:cardBackgroundColor="@color/brand_surface"
-                app:cardCornerRadius="20dp" app:cardElevation="0dp" app:strokeColor="@color/brand_secondary" app:strokeWidth="1dp">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="22dp">
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/monthly_payment"
-                        android:textColor="@color/brand_muted" android:textSize="14sp" />
-                    <TextView android:id="@+id/monthlyPayment" android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp" android:textColor="@color/brand_primary" android:textSize="34sp" android:textStyle="bold" />
-                    <TextView android:id="@+id/quoteDetails" android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp" android:text="Cuota estimada · Sin comisiones" android:textColor="@color/brand_muted" android:textSize="12sp" />
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="18dp" android:background="@color/brand_border" />
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="horizontal">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/total_payment" android:textColor="@color/brand_muted" />
-                        <TextView android:id="@+id/totalPayment" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/brand_ink" android:textStyle="bold" />
+                android:layout_height="wrap_content" android:layout_marginTop="16dp" android:visibility="gone"
+                app:cardBackgroundColor="@color/brand_surface" app:cardCornerRadius="24dp" app:cardElevation="4dp"
+                app:strokeColor="@color/emerald" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:background="@drawable/bg_balance_gradient" android:orientation="vertical" android:padding="22dp">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/monthly_payment"
+                            android:textColor="#D7EFEA" android:textSize="14sp" />
+                        <TextView android:id="@+id/monthlyPayment" android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp" android:textColor="@color/white" android:textSize="36sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/quoteDetails" android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp" android:text="Cuota estimada · Sin comisiones" android:textColor="#D7EFEA" android:textSize="12sp" />
                     </LinearLayout>
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="horizontal">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/total_interest" android:textColor="@color/brand_muted" />
-                        <TextView android:id="@+id/totalInterest" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/brand_ink" android:textStyle="bold" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:padding="22dp">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                                android:text="@string/total_payment" android:textColor="@color/brand_muted" />
+                            <TextView android:id="@+id/totalPayment" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:textColor="@color/brand_ink" android:textStyle="bold" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp" android:orientation="horizontal">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                                android:text="@string/total_interest" android:textColor="@color/brand_muted" />
+                            <TextView android:id="@+id/totalInterest" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:textColor="@color/brand_ink" android:textStyle="bold" />
+                        </LinearLayout>
+                        <com.google.android.material.button.MaterialButton android:id="@+id/requestButton"
+                            style="@style/Widget.CoopWallet.Button" android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp" android:text="@string/request_loan" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                            android:text="@string/loan_disclaimer" android:textColor="@color/brand_muted" android:textSize="12sp" />
                     </LinearLayout>
-                    <com.google.android.material.button.MaterialButton android:id="@+id/requestButton" style="@style/Widget.CoopWallet.Button"
-                        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="@string/request_loan" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
-                        android:text="@string/loan_disclaimer" android:textColor="@color/brand_muted" android:textSize="12sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-            <com.google.android.material.button.MaterialButton android:id="@+id/requestsButton" style="@style/Widget.CoopWallet.Button.Secondary"
-                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="@string/requests" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/requestsButton"
+                style="@style/Widget.CoopWallet.Button.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="14dp" android:text="@string/requests" />
         </LinearLayout>
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

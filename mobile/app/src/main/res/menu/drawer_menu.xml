@@ -1,19 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <group android:checkable="true">
+    <group android:id="@+id/group_home" android:checkable="true">
         <item android:id="@+id/nav_home" android:icon="@drawable/ic_home" android:title="@string/home" />
+    </group>
+
+    <group android:id="@+id/group_personal" android:checkable="true">
+        <item android:id="@+id/section_personal" android:title="Banca personal" />
         <item android:id="@+id/nav_movements" android:icon="@drawable/ic_movements" android:title="@string/movements" />
         <item android:id="@+id/nav_transfer" android:icon="@drawable/ic_transfer" android:title="@string/transfer" />
         <item android:id="@+id/nav_history" android:icon="@drawable/ic_receipt" android:title="@string/transfer_history" />
         <item android:id="@+id/nav_loans" android:icon="@drawable/ic_loan" android:title="@string/loans" />
+    </group>
+
+    <group android:id="@+id/group_credit" android:checkable="true">
+        <item android:id="@+id/section_credit" android:title="Créditos" />
         <item android:id="@+id/nav_requests" android:icon="@drawable/ic_requests" android:title="@string/requests" />
     </group>
+
     <group android:id="@+id/group_admin">
-        <item android:title="@string/profile" />
+        <item android:id="@+id/section_admin" android:title="Administración" />
         <item android:id="@+id/nav_members" android:icon="@drawable/ic_users" android:title="@string/members" />
         <item android:id="@+id/nav_transactions" android:icon="@drawable/ic_report" android:title="@string/transaction_report" />
     </group>
+
     <group android:id="@+id/group_common">
+        <item android:id="@+id/section_common" android:title="Cuenta y seguridad" />
         <item android:id="@+id/nav_notifications" android:icon="@drawable/ic_notification" android:title="@string/notifications" />
         <item android:id="@+id/nav_profile" android:icon="@drawable/ic_profile" android:title="@string/profile" />
         <item android:id="@+id/nav_logout" android:icon="@drawable/ic_logout" android:title="@string/logout" />

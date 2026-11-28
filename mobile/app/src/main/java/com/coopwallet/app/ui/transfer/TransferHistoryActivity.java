@@ -136,8 +136,13 @@ public class TransferHistoryActivity extends BaseActivity {
             if (state.status == UiState.Status.ERROR) binding.errorText.setText(state.error);
             if (state.status == UiState.Status.SUCCESS) {
                 adapter.setItems(state.data);
-                Ui.visible(binding.emptyText, state.data.isEmpty());
-            } else Ui.visible(binding.emptyText, false);
+                boolean empty = state.data.isEmpty();
+                Ui.visible(binding.emptyState, empty);
+                Ui.visible(binding.recycler, !empty);
+            } else {
+                Ui.visible(binding.emptyState, false);
+                Ui.visible(binding.recycler, true);
+            }
         });
     }
     private void error(String message) { binding.errorText.setText(message); binding.errorText.setVisibility(View.VISIBLE); }

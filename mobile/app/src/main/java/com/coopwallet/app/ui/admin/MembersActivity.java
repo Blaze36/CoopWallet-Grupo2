@@ -66,8 +66,13 @@ public class MembersActivity extends BaseActivity {
             if (state.status == UiState.Status.SUCCESS) {
                 adapter.setItems(state.data);
                 binding.countText.setText(state.data.size() + " socios registrados");
-                Ui.visible(binding.emptyText, state.data.isEmpty());
-            } else Ui.visible(binding.emptyText, false);
+                boolean empty = state.data.isEmpty();
+                Ui.visible(binding.emptyState, empty);
+                Ui.visible(binding.recycler, !empty);
+            } else {
+                Ui.visible(binding.emptyState, false);
+                Ui.visible(binding.recycler, true);
+            }
         });
         viewModel.blocking.observe(this, state -> {
             if (state == null) return;

@@ -40,7 +40,6 @@ public class LoginActivity extends BaseActivity {
         binding.forgotLink.setOnClickListener(view -> {
             if (saveTestingUrlQuietly()) startActivity(new Intent(this, ForgotPasswordActivity.class));
         });
-        binding.passwordLayout.setEndIconOnClickListener(view -> Ui.togglePassword(binding.password, binding.passwordLayout));
         if (BuildConfig.DEBUG) {
             binding.demoButton.setVisibility(View.VISIBLE);
             binding.demoButton.setOnClickListener(view -> {

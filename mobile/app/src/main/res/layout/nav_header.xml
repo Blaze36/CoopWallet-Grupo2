@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
-    android:layout_height="172dp" android:background="@drawable/bg_brand_gradient" android:gravity="center_vertical"
-    android:orientation="vertical" android:padding="24dp" android:theme="@style/ThemeOverlay.Material3.Light">
-    <TextView android:id="@+id/avatar" android:layout_width="52dp" android:layout_height="52dp"
-        android:background="@drawable/bg_soft_gold" android:gravity="center" android:textColor="@color/brand_primary_dark"
-        android:textSize="18sp" android:textStyle="bold" />
-    <TextView android:id="@+id/name" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="14dp" android:ellipsize="end" android:maxLines="1" android:textColor="@color/white"
-        android:textSize="18sp" android:textStyle="bold" />
-    <TextView android:id="@+id/role" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="3dp" android:ellipsize="end" android:maxLines="1" android:textColor="#D7EFEA" android:textSize="13sp" />
-</LinearLayout>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+    android:layout_height="204dp" android:background="@drawable/bg_brand_gradient">
+    <ImageView android:layout_width="154dp" android:layout_height="154dp" android:layout_gravity="bottom|end"
+        android:alpha="0.14" android:contentDescription="Ilustración decorativa de billetera"
+        android:src="@drawable/illustration_wallet" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical"
+        android:orientation="vertical" android:padding="26dp">
+        <TextView android:id="@+id/avatar" android:layout_width="58dp" android:layout_height="58dp"
+            android:background="@drawable/bg_circle_gold" android:gravity="center" android:textColor="@color/navy"
+            android:textSize="20sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+            android:text="@string/app_name" android:textColor="@color/gold" android:textSize="12sp" android:textStyle="bold" />
+        <TextView android:id="@+id/name" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="3dp" android:ellipsize="end" android:maxLines="1" android:textColor="@color/white"
+            android:textSize="19sp" android:textStyle="bold" />
+        <TextView android:id="@+id/role" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:ellipsize="end" android:maxLines="1" android:textColor="#D7EFEA" android:textSize="13sp" />
+    </LinearLayout>
+</FrameLayout>

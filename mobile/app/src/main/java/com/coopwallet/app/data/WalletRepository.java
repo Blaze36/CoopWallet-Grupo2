@@ -26,6 +26,8 @@ import com.coopwallet.app.network.ApiClient;
 import com.coopwallet.app.network.ApiService;
 import com.coopwallet.app.network.NetworkError;
 import com.coopwallet.app.util.LoanCalculator;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
 import java.util.List;
@@ -56,6 +58,24 @@ public class WalletRepository {
                 }
             }
             @Override public void onFailure(Call<JsonObject> call, Throwable throwable) {
+                if (!call.isCanceled()) errorCallback.onError(NetworkError.from(throwable), throwable);
+            }
+        });
+    }
+
+    private <T> void executeElement(Call<JsonElement> call, Function<JsonElement, T> mapper,
+                                    RepoCallback<T> callback, RepoErrorCallback errorCallback) {
+        call.enqueue(new Callback<JsonElement>() {
+            @Override public void onResponse(Call<JsonElement> call, Response<JsonElement> response) {
+                if (response.isSuccessful()) {
+                    JsonElement body = response.body() == null ? new JsonArray() : response.body();
+                    callback.onSuccess(mapper.apply(body));
+                } else {
+                    Throwable cause = new retrofit2.HttpException(response);
+                    errorCallback.onError(NetworkError.from(cause), cause);
+                }
+            }
+            @Override public void onFailure(Call<JsonElement> call, Throwable throwable) {
                 if (!call.isCanceled()) errorCallback.onError(NetworkError.from(throwable), throwable);
             }
         });
@@ -103,12 +123,12 @@ public class WalletRepository {
     public ApiService api() { return api; }
 
     public void accounts(RepoCallback<List<Account>> callback, RepoErrorCallback errorCallback) {
-        execute(api.accounts(), ApiMapper::accounts, callback, errorCallback);
+        executeElement(api.accounts(), ApiMapper::accounts, callback, errorCallback);
     }
 
     public void movements(String accountId, String desde, String hasta,
                           RepoCallback<List<Movement>> callback, RepoErrorCallback errorCallback) {
-        execute(api.movements(accountId, emptyToNull(desde), emptyToNull(hasta)), ApiMapper::movements,
+        executeElement(api.movements(accountId, emptyToNull(desde), emptyToNull(hasta)), ApiMapper::movements,
                 callback, errorCallback);
     }
 
@@ -142,7 +162,7 @@ public class WalletRepository {
     }
 
     public void loanRequests(RepoCallback<List<LoanRequest>> callback, RepoErrorCallback errorCallback) {
-        execute(api.loanRequests(), ApiMapper::loanRequests, callback, errorCallback);
+        executeElement(api.loanRequests(), ApiMapper::loanRequests, callback, errorCallback);
     }
 
     public void createLoanRequest(String type, double amount, int months,
@@ -169,7 +189,7 @@ public class WalletRepository {
     }
 
     public void members(RepoCallback<List<Member>> callback, RepoErrorCallback errorCallback) {
-        execute(api.members(), ApiMapper::members, callback, errorCallback);
+        executeElement(api.members(), ApiMapper::members, callback, errorCallback);
     }
 
     public void setBlocked(String id, boolean blocked, RepoCallback<Boolean> callback, RepoErrorCallback errorCallback) {
@@ -177,11 +197,11 @@ public class WalletRepository {
     }
 
     public void transactions(RepoCallback<List<Movement>> callback, RepoErrorCallback errorCallback) {
-        execute(api.transactions(), ApiMapper::movements, callback, errorCallback);
+        executeElement(api.transactions(), ApiMapper::movements, callback, errorCallback);
     }
 
     public void notifications(RepoCallback<List<NotificationItem>> callback, RepoErrorCallback errorCallback) {
-        execute(api.notifications(), ApiMapper::notifications, callback, errorCallback);
+        executeElement(api.notifications(), ApiMapper::notifications, callback, errorCallback);
     }
 
     private String emptyToNull(String value) { return value == null || value.trim().isEmpty() ? null : value; }

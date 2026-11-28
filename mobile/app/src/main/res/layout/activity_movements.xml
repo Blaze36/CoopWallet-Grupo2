@@ -1,44 +1,114 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/brand_background" android:orientation="vertical">
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/brand_background"
+    android:orientation="vertical">
     <include android:id="@+id/toolbarInclude" layout="@layout/toolbar" />
-    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
-            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/brand_surface" app:cardCornerRadius="20dp" app:cardElevation="0dp" app:strokeColor="@color/brand_border" app:strokeWidth="1dp">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/select_account"
-                        android:textColor="@color/brand_ink" android:textSize="14sp" android:textStyle="bold" />
-                    <Spinner android:id="@+id/accountSpinner" android:layout_width="match_parent" android:layout_height="48dp"
-                        android:layout_marginTop="6dp" android:background="@drawable/bg_input" android:padding="12dp" />
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:baselineAligned="false" android:orientation="horizontal">
-                        <com.google.android.material.textfield.TextInputLayout android:id="@+id/fromLayout" style="@style/Widget.CoopWallet.Input"
-                            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="5dp" android:hint="@string/from_date">
-                            <com.google.android.material.textfield.TextInputEditText android:id="@+id/fromDate" android:layout_width="match_parent"
-                                android:layout_height="wrap_content" android:focusable="false" android:inputType="none" android:maxLines="1" />
-                        </com.google.android.material.textfield.TextInputLayout>
-                        <com.google.android.material.textfield.TextInputLayout android:id="@+id/toLayout" style="@style/Widget.CoopWallet.Input"
-                            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="5dp" android:hint="@string/to_date">
-                            <com.google.android.material.textfield.TextInputEditText android:id="@+id/toDate" android:layout_width="match_parent"
-                                android:layout_height="wrap_content" android:focusable="false" android:inputType="none" android:maxLines="1" />
-                        </com.google.android.material.textfield.TextInputLayout>
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="18dp">
+            <com.google.android.material.card.MaterialCardView android:id="@+id/summaryCard"
+                android:layout_width="match_parent" android:layout_height="wrap_content" app:cardBackgroundColor="@color/navy"
+                app:cardCornerRadius="24dp" app:cardElevation="5dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="20dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:gravity="center_vertical" android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                            android:text="@string/period_summary" android:textColor="@color/white" android:textSize="16sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/summaryCount" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:background="@drawable/bg_circle_white" android:paddingStart="10dp" android:paddingTop="6dp"
+                            android:paddingEnd="10dp" android:paddingBottom="6dp" android:textColor="@color/white" android:textSize="11sp" />
                     </LinearLayout>
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
-                        <com.google.android.material.button.MaterialButton android:id="@+id/applyButton" style="@style/Widget.CoopWallet.Button"
-                            android:layout_width="0dp" android:layout_height="50dp" android:layout_weight="1" android:text="@string/apply_filter" app:icon="@drawable/ic_filter" />
-                        <com.google.android.material.button.MaterialButton android:id="@+id/clearButton" style="@style/Widget.CoopWallet.Button.Secondary"
-                            android:layout_width="wrap_content" android:layout_height="50dp" android:layout_marginStart="10dp" android:text="@string/clear_filter" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp" android:baselineAligned="false" android:orientation="horizontal">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/income"
+                                android:textColor="#D7EFEA" android:textSize="12sp" />
+                            <TextView android:id="@+id/incomeValue" android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp" android:textColor="@color/emerald" android:textSize="17sp" android:textStyle="bold" />
+                        </LinearLayout>
+                        <View android:layout_width="1dp" android:layout_height="42dp" android:layout_marginStart="10dp"
+                            android:layout_marginEnd="10dp" android:background="@color/white_alpha_20" />
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/expenses"
+                                android:textColor="#D7EFEA" android:textSize="12sp" />
+                            <TextView android:id="@+id/expenseValue" android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp" android:textColor="@color/gold" android:textSize="17sp" android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="18dp"
+                        android:background="@color/white_alpha_20" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp" android:gravity="center_vertical" android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                            android:text="@string/net_balance" android:textColor="#D7EFEA" android:textSize="13sp" />
+                        <TextView android:id="@+id/netValue" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:textColor="@color/white" android:textSize="20sp" android:textStyle="bold" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" app:cardBackgroundColor="@color/brand_surface" app:cardCornerRadius="24dp"
+                app:cardElevation="2dp" app:strokeColor="@color/brand_border" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="18dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/select_account"
+                        android:textColor="@color/brand_ink" android:textSize="14sp" android:textStyle="bold" />
+                    <Spinner android:id="@+id/accountSpinner" android:layout_width="match_parent" android:layout_height="50dp"
+                        android:layout_marginTop="8dp" android:background="@drawable/bg_input" android:padding="14dp" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp" android:baselineAligned="false" android:orientation="horizontal">
+                        <com.google.android.material.textfield.TextInputLayout android:id="@+id/fromLayout"
+                            style="@style/Widget.CoopWallet.Input" android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:layout_marginEnd="6dp" android:hint="@string/from_date"
+                            app:startIconDrawable="@drawable/ic_calendar" app:startIconTint="@color/teal">
+                            <com.google.android.material.textfield.TextInputEditText android:id="@+id/fromDate"
+                                android:layout_width="match_parent" android:layout_height="wrap_content" android:focusable="false"
+                                android:inputType="none" android:maxLines="1" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                        <com.google.android.material.textfield.TextInputLayout android:id="@+id/toLayout"
+                            style="@style/Widget.CoopWallet.Input" android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:layout_marginStart="6dp" android:hint="@string/to_date"
+                            app:startIconDrawable="@drawable/ic_calendar" app:startIconTint="@color/teal">
+                            <com.google.android.material.textfield.TextInputEditText android:id="@+id/toDate"
+                                android:layout_width="match_parent" android:layout_height="wrap_content" android:focusable="false"
+                                android:inputType="none" android:maxLines="1" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp" android:orientation="horizontal">
+                        <com.google.android.material.button.MaterialButton android:id="@+id/applyButton"
+                            style="@style/Widget.CoopWallet.Button" android:layout_width="0dp" android:layout_height="50dp"
+                            android:layout_weight="1" android:text="@string/apply_filter" app:icon="@drawable/ic_filter" />
+                        <com.google.android.material.button.MaterialButton android:id="@+id/clearButton"
+                            style="@style/Widget.CoopWallet.Button.Secondary" android:layout_width="wrap_content"
+                            android:layout_height="50dp" android:layout_marginStart="10dp" android:text="@string/clear_filter" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
             <ProgressBar android:id="@+id/progress" android:layout_width="28dp" android:layout_height="28dp"
                 android:layout_gravity="center_horizontal" android:layout_marginTop="22dp" android:visibility="gone" />
             <TextView android:id="@+id/errorText" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="16dp" android:background="@drawable/chip_danger" android:padding="14dp" android:textColor="@color/danger" android:visibility="gone" />
-            <TextView android:id="@+id/emptyText" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="16dp" android:padding="34dp" android:gravity="center" android:text="@string/no_movements" android:textColor="@color/brand_muted" android:visibility="gone" />
+                android:layout_marginTop="16dp" android:background="@drawable/chip_danger" android:padding="14dp"
+                android:textColor="@color/danger" android:visibility="gone" />
+            <LinearLayout android:id="@+id/emptyState" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="18dp" android:gravity="center" android:orientation="vertical"
+                android:padding="24dp" android:visibility="gone">
+                <ImageView android:id="@+id/emptyIllustration" android:layout_width="164dp" android:layout_height="164dp"
+                    android:contentDescription="Ilustración de lista vacía" android:src="@drawable/illustration_empty" />
+                <TextView android:id="@+id/emptyText" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center" android:text="@string/empty_movements_title" android:textColor="@color/brand_ink"
+                    android:textSize="17sp" android:textStyle="bold" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                    android:gravity="center" android:text="@string/empty_movements_body" android:textColor="@color/brand_muted" android:textSize="13sp" />
+            </LinearLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp"
+                android:text="Actividad" android:textColor="@color/brand_ink" android:textSize="19sp" android:textStyle="bold" />
             <androidx.recyclerview.widget.RecyclerView android:id="@+id/recycler" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="14dp" android:nestedScrollingEnabled="false" />
+                android:layout_height="wrap_content" android:layout_marginTop="12dp" android:nestedScrollingEnabled="false" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </LinearLayout>

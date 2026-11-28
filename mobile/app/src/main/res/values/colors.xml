@@ -1,21 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="brand_primary">#0B5D62</color>
-    <color name="brand_primary_dark">#073F45</color>
-    <color name="brand_secondary">#0E9F7A</color>
-    <color name="brand_accent">#E8B04B</color>
-    <color name="brand_ink">#15353B</color>
-    <color name="brand_muted">#63777B</color>
-    <color name="brand_background">#F3F7F7</color>
+    <color name="navy">#0B1F3A</color>
+    <color name="navy_light">#163457</color>
+    <color name="teal">#007F7B</color>
+    <color name="emerald">#10B981</color>
+    <color name="gold">#D6A94C</color>
+    <color name="surface">#F8FAFC</color>
+
+    <color name="brand_primary">@color/teal</color>
+    <color name="brand_primary_dark">@color/navy</color>
+    <color name="brand_secondary">@color/emerald</color>
+    <color name="brand_accent">@color/gold</color>
+    <color name="brand_ink">@color/navy</color>
+    <color name="brand_muted">#64748B</color>
+    <color name="brand_background">@color/surface</color>
     <color name="brand_surface">#FFFFFF</color>
-    <color name="soft_teal">#E1F1ED</color>
-    <color name="soft_gold">#FCF1DA</color>
-    <color name="brand_border">#D8E3E3</color>
-    <color name="success">#1A7F5A</color>
-    <color name="warning">#A66B00</color>
-    <color name="danger">#B8323E</color>
-    <color name="info">#2563A6</color>
+    <color name="brand_border">#E2E8F0</color>
+
+    <color name="soft_teal">#E6F5F3</color>
+    <color name="soft_gold">#FBF3DF</color>
+    <color name="tint_navy">#E8EEF6</color>
+    <color name="tint_emerald">#E7F8F1</color>
+    <color name="tint_teal">#E6F5F3</color>
+    <color name="tint_gold">#FBF3DF</color>
+    <color name="white_alpha_12">#1FFFFFFF</color>
+    <color name="white_alpha_20">#33FFFFFF</color>
+    <color name="navy_alpha_08">#140B1F3A</color>
+
+    <color name="success">#059669</color>
+    <color name="warning">#B7791F</color>
+    <color name="danger">#DC2626</color>
+    <color name="info">#2563EB</color>
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
-    <color name="launcher_background">#0B5D62</color>
+    <color name="launcher_background">@color/navy</color>
 </resources>

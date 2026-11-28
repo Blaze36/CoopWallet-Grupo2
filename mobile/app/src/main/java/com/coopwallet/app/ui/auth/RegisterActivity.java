@@ -25,7 +25,6 @@ public class RegisterActivity extends BaseActivity {
         setContentView(binding.getRoot());
         Ui.toolbar(this, binding.toolbarInclude.getRoot(), getString(com.coopwallet.app.R.string.register));
         viewModel = new ViewModelProvider(this).get(AuthViewModel.class);
-        binding.passwordLayout.setEndIconOnClickListener(view -> Ui.togglePassword(binding.password, binding.passwordLayout));
         binding.registerButton.setOnClickListener(view -> register());
         binding.verifyButton.setOnClickListener(view -> verify());
         binding.loginAfterVerify.setOnClickListener(view -> { finish(); });

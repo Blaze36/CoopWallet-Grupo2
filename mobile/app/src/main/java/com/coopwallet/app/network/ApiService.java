@@ -12,6 +12,7 @@ import com.coopwallet.app.data.dto.ResetPasswordRequest;
 import com.coopwallet.app.data.dto.SimulationRequest;
 import com.coopwallet.app.data.dto.TransferRequest;
 import com.coopwallet.app.data.dto.VerifyEmailRequest;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
 import okhttp3.ResponseBody;
@@ -34,8 +35,8 @@ public interface ApiService {
     @POST("api/auth/reset-password") Call<JsonObject> resetPassword(@Body ResetPasswordRequest body);
     @POST("api/auth/logout") Call<JsonObject> logout(@Body RefreshRequest body);
 
-    @GET("api/cuentas") Call<JsonObject> accounts();
-    @GET("api/cuentas/{id}/movimientos") Call<JsonObject> movements(@Path("id") String accountId,
+    @GET("api/cuentas") Call<JsonElement> accounts();
+    @GET("api/cuentas/{id}/movimientos") Call<JsonElement> movements(@Path("id") String accountId,
             @Query("desde") String desde, @Query("hasta") String hasta);
 
     @POST("api/transferencias/otp") Call<JsonObject> requestOtp(@Body OtpRequest body);
@@ -45,16 +46,16 @@ public interface ApiService {
     @GET("api/transferencias/{id}/comprobante") Call<ResponseBody> receipt(@Path("id") String transferId);
 
     @POST("api/prestamos/simular") Call<JsonObject> simulateLoan(@Body SimulationRequest body);
-    @GET("api/prestamos/solicitudes") Call<JsonObject> loanRequests();
+    @GET("api/prestamos/solicitudes") Call<JsonElement> loanRequests();
     @POST("api/prestamos/solicitudes") Call<JsonObject> createLoanRequest(@Body LoanRequestDto body);
     @PATCH("api/prestamos/solicitudes/{id}") Call<JsonObject> decideLoan(@Path("id") String requestId,
             @Body LoanDecisionRequest body);
 
-    @GET("api/admin/socios") Call<JsonObject> members();
+    @GET("api/admin/socios") Call<JsonElement> members();
     @PATCH("api/admin/socios/{id}/bloqueo") Call<JsonObject> setBlocked(@Path("id") String memberId,
             @Body BlockRequest body);
-    @GET("api/admin/transacciones") Call<JsonObject> transactions();
-    @GET("api/notificaciones") Call<JsonObject> notifications();
+    @GET("api/admin/transacciones") Call<JsonElement> transactions();
+    @GET("api/notificaciones") Call<JsonElement> notifications();
 
     interface RefreshService {
         @POST("api/auth/refresh") Call<JsonObject> refresh(@Body RefreshRequest body);

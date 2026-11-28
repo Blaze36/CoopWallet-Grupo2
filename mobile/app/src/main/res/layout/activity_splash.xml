@@ -4,21 +4,31 @@
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:background="@drawable/bg_brand_gradient">
 
-    <ImageView android:id="@+id/logo" android:layout_width="88dp" android:layout_height="88dp"
-        android:background="@drawable/bg_soft_gold" android:padding="22dp"
-        android:src="@drawable/ic_wallet" android:contentDescription="@string/app_name"
+    <View android:layout_width="220dp" android:layout_height="220dp" android:alpha="0.35"
+        android:background="@drawable/bg_circle_white" app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1.25" app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.12" />
+    <View android:layout_width="160dp" android:layout_height="160dp" android:alpha="0.18"
+        android:background="@drawable/bg_circle_white" app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.9"
+        app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.92" />
+
+    <ImageView android:id="@+id/logo" android:layout_width="248dp" android:layout_height="248dp"
+        android:contentDescription="@string/app_name" android:src="@drawable/illustration_wallet"
         app:layout_constraintBottom_toTopOf="@id/appName" app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" app:layout_constraintVertical_chainStyle="packed" />
+        app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed" />
     <TextView android:id="@+id/appName" android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:layout_marginTop="20dp" android:text="@string/app_name" android:textColor="@color/white"
-        android:textSize="34sp" android:textStyle="bold" app:layout_constraintBottom_toTopOf="@id/tagline"
+        android:layout_marginTop="8dp" android:text="@string/app_name" android:textColor="@color/white"
+        android:textSize="38sp" android:textStyle="bold" app:layout_constraintBottom_toTopOf="@id/tagline"
         app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
     <TextView android:id="@+id/tagline" android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:layout_marginTop="8dp" android:text="@string/tagline" android:textColor="#D7EFEA"
-        android:textSize="15sp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="10dp" android:text="@string/tagline" android:textColor="#D7EFEA"
+        android:textSize="16sp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
-    <ProgressBar android:id="@+id/loading" android:layout_width="28dp" android:layout_height="28dp"
-        android:layout_marginBottom="52dp" android:indeterminateTint="@color/white"
+    <ProgressBar android:id="@+id/loading" android:layout_width="30dp" android:layout_height="30dp"
+        android:layout_marginBottom="58dp" android:indeterminateTint="@color/gold"
         app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

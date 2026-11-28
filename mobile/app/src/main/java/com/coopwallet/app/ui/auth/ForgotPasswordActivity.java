@@ -26,8 +26,6 @@ public class ForgotPasswordActivity extends BaseActivity {
         setContentView(binding.getRoot());
         Ui.toolbar(this, binding.toolbarInclude.getRoot(), getString(R.string.forgot_password));
         viewModel = new ViewModelProvider(this).get(AuthViewModel.class);
-        binding.passwordLayout.setEndIconOnClickListener(view -> Ui.togglePassword(binding.newPassword, binding.passwordLayout));
-        binding.confirmLayout.setEndIconOnClickListener(view -> Ui.togglePassword(binding.confirmPassword, binding.confirmLayout));
         binding.submitButton.setOnClickListener(view -> submit());
         observe();
     }
