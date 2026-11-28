@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+        <ImageView android:layout_width="42dp" android:layout_height="42dp" android:background="@drawable/bg_soft_teal"
+            android:padding="10dp" android:src="@drawable/ic_receipt" android:contentDescription="@string/receipt" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="@string/receipt"
+            android:textColor="@color/brand_ink" android:textSize="22sp" android:textStyle="bold" />
+        <TextView android:id="@+id/receiptSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"
+            android:textColor="@color/brand_muted" android:textSize="14sp" />
+        <TextView android:id="@+id/receiptStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+            android:background="@drawable/bg_soft_gold" android:padding="10dp" android:textColor="@color/warning" android:textSize="12sp" android:visibility="gone" />
+        <ProgressBar android:id="@+id/receiptProgress" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/downloadButton" style="@style/Widget.CoopWallet.Button"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:enabled="false"
+            android:text="@string/download_receipt" app:icon="@drawable/ic_receipt" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/shareButton" style="@style/Widget.CoopWallet.Button.Secondary"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:enabled="false"
+            android:text="@string/share_receipt" app:icon="@drawable/ic_transfer" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

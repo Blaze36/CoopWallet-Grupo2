@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+    android:layout_height="172dp" android:background="@drawable/bg_brand_gradient" android:gravity="center_vertical"
+    android:orientation="vertical" android:padding="24dp" android:theme="@style/ThemeOverlay.Material3.Light">
+    <TextView android:id="@+id/avatar" android:layout_width="52dp" android:layout_height="52dp"
+        android:background="@drawable/bg_soft_gold" android:gravity="center" android:textColor="@color/brand_primary_dark"
+        android:textSize="18sp" android:textStyle="bold" />
+    <TextView android:id="@+id/name" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="14dp" android:ellipsize="end" android:maxLines="1" android:textColor="@color/white"
+        android:textSize="18sp" android:textStyle="bold" />
+    <TextView android:id="@+id/role" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="3dp" android:ellipsize="end" android:maxLines="1" android:textColor="#D7EFEA" android:textSize="13sp" />
+</LinearLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="loan_types">
+        <item>Personal — 18% anual · 36 meses</item>
+        <item>Consumo — 15% anual · 24 meses</item>
+    </string-array>
+</resources>

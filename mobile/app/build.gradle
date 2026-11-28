@@ -1,0 +1,127 @@
+plugins {
+    id 'com.android.application'
+}
+
+def envOrProperty = { String name ->
+    return System.getenv(name) ?: project.findProperty(name) ?: ''
+}
+def configuredApiUrl = envOrProperty('COOPWALLET_API_BASE_URL') ?: 'https://coopwallet-api.onrender.com'
+def releaseKeystorePath = envOrProperty('COOPWALLET_KEYSTORE')
+def releaseStorePassword = envOrProperty('COOPWALLET_KEYSTORE_PASSWORD')
+def releaseKeyAlias = envOrProperty('COOPWALLET_KEY_ALIAS')
+def releaseKeyPassword = envOrProperty('COOPWALLET_KEY_PASSWORD')
+def hasReleaseSigning = releaseKeystorePath && releaseStorePassword && releaseKeyAlias && releaseKeyPassword
+
+def googleServicesFile = file('google-services.json')
+def fcmEnabled = googleServicesFile.exists()
+if (fcmEnabled) {
+    def config = new groovy.json.JsonSlurper().parse(googleServicesFile)
+    def client = config.client?.find { it.client_info?.android_client_info?.package_name == 'com.coopwallet.app' }
+            ?: config.client?.find { it.client_info?.android_client_info }
+    def appId = client?.client_info?.mobilesdk_app_id ?: ''
+    def senderId = client?.client_info?.android_client_info?.package_name ? config.project_info.project_number : ''
+    def apiKey = client?.api_key?.find { it.current_key }?.current_key ?: ''
+    def projectId = config.project_info.project_id ?: ''
+    def bucket = config.project_info.storage_bucket ?: ''
+    ['google_app_id': appId, 'gcm_defaultSenderId': senderId,
+     'google_api_key': apiKey, 'project_id': projectId,
+     'google_storage_bucket': bucket].each { key, value ->
+        android.defaultConfig.resValue 'string', key, value
+    }
+}
+
+android {
+    namespace 'com.coopwallet.app'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+
+    defaultConfig {
+        applicationId 'com.coopwallet.app'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        buildConfigField 'String', 'API_BASE_URL', '"' + configuredApiUrl.replace('\\', '\\\\').replace('"', '\\"') + '"'
+        buildConfigField 'boolean', 'FCM_ENABLED', String.valueOf(fcmEnabled)
+        vectorDrawables.useSupportLibrary = true
+    }
+
+    if (hasReleaseSigning) {
+        signingConfigs {
+            release {
+                storeFile rootProject.file(releaseKeystorePath)
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+                enableV1Signing true
+                enableV2Signing true
+                enableV3Signing true
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (hasReleaseSigning) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildFeatures {
+        buildConfig true
+        viewBinding true
+    }
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+    lint {
+        abortOnError true
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.15.0'
+    implementation 'androidx.core:core-splashscreen:1.0.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.0'
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    implementation 'androidx.activity:activity:1.10.1'
+    implementation 'androidx.fragment:fragment:1.8.8'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel:2.8.7'
+    implementation 'androidx.lifecycle:lifecycle-livedata:2.8.7'
+    implementation 'androidx.biometric:biometric:1.1.0'
+    implementation 'androidx.security:security-crypto:1.1.0-alpha06'
+    implementation 'com.squareup.retrofit2:retrofit:2.11.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+    implementation 'com.google.code.gson:gson:2.11.0'
+    testImplementation 'junit:junit:4.13.2'
+}
+
+if (fcmEnabled) {
+    implementation platform('com.google.firebase:firebase-bom:33.7.0')
+    implementation 'com.google.firebase:firebase-messaging'
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        if (fcmEnabled) {
+            variant.sources.java.addStaticSourceDirectory('src/firebase/java')
+            variant.sources.manifests.addStaticSourceDirectory('src/firebase/manifest')
+        }
+    }
+}
