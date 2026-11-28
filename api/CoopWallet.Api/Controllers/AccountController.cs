@@ -13,8 +13,8 @@ public sealed class AccountController(IAccountService accountService) : ApiContr
 {
     [HttpGet]
     [Authorize(Roles = Roles.Socio)]
-    public async Task<IActionResult> ListMyAccounts(CancellationToken cancellationToken) =>
-        Ok(await accountService.GetMyAccountsAsync(CurrentMemberId, cancellationToken));
+    public async Task<IActionResult> ListMyAccounts([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 20, CancellationToken cancellationToken = default) =>
+        Ok(await accountService.GetMyAccountsAsync(CurrentMemberId, pageNumber, pageSize, cancellationToken));
 
     [HttpGet("mia")]
     public async Task<IActionResult> GetMyAccount(CancellationToken cancellationToken) =>

@@ -70,7 +70,7 @@ dotnet test CoopWallet.slnx
 .\scripts\smoke-test.ps1 -BaseUrl http://localhost:5080
 ```
 
-The smoke script expects a running API with a freshly seeded database. It exercises the mobile-compatible aliases: authentication, account array, filtered movements, loan simulation, two-call OTP transfer, idempotent confirmation, PDF comprobante, notifications, officer/admin aliases, transaction report, refresh rotation, and logout. It transfers HNL 100 between the two demo accounts.
+The smoke script expects a running API with a freshly seeded database. It exercises the mobile-compatible aliases: authentication, paginated account items, filtered movements, loan simulation, two-call OTP transfer, idempotent confirmation, PDF comprobante, notifications, officer/admin aliases, transaction report, refresh rotation, and logout. It transfers HNL 100 between the two demo accounts.
 
 With the API stopped, you can apply migrations explicitly:
 
@@ -167,7 +167,7 @@ The original routes remain available. The following exact aliases accept the And
 | POST | `/api/auth/forgot-password` | Public | `email` or `correo` |
 | POST | `/api/auth/reset-password` | Public | `email`/`correo`, `codigo`/`token`, `nuevaPassword`/`password` |
 | POST | `/api/auth/logout` | Public | `refreshToken` or `token`; 204 |
-| GET | `/api/cuentas` | Socio | JSON array: `id` (account number), `numeroCuenta`, `saldo`, `tipoCuenta=Ahorros`, `moneda=HNL`, `accountId` |
+| GET | `/api/cuentas` | Socio | Paginated object with `items`: each account has `id` (account number), `numeroCuenta`, `saldo`, `tipoCuenta=Ahorros`, `moneda=HNL`, `accountId` |
 | GET | `/api/cuentas/{id}/movimientos` | Socio | `id` may be own GUID or account number; `desde`, `hasta`, pagination |
 | POST | `/api/transferencias/otp` | Socio | `cuentaOrigenId`, `cuentaDestinoId`, `monto`; returns `transferId`, `demoOtp`, Spanish account aliases |
 | POST | `/api/transferencias` | Socio | `cuentaOrigenId`, `cuentaDestinoId`, `monto`, `otp`, `idempotencyKey`; required matching `Idempotency-Key` header |
@@ -184,7 +184,7 @@ The original routes remain available. The following exact aliases accept the And
 #### Mobile response aliases
 
 - Auth `member` and `user`: `id`, `numeroSocio`, `fullName`, `nombre`, `email`, `role`, `rol`.
-- Accounts: `id` is the account number and can be reused in movement/transfer calls; `accountId` is also provided as the GUID.
+- Accounts: `GET /api/cuentas` returns `{ items, pageNumber, pageSize, totalItems, totalPages, hasPreviousPage, hasNextPage }`, not a raw array. Within `items`, `id` is the account number and can be reused in movement/transfer calls; `accountId` is also provided as the GUID.
 - Movements: `id`, `monto`, `fecha`, `tipo`, `descripcion`, `estado=Completado`, `transferId`, plus existing English fields.
 - Transfers: `transferId`, `monto`, `cuentaOrigenId`, `cuentaDestinoId`, `demoOtp`, and receipt fields.
 - Loans: `id`, `tipo`, `tipoPrestamo`, `monto`, `meses`, `plazoMeses`, `estado` (`Pendiente`, `Aprobada`, `Rechazada`), `comentario`, `cuotaMensual`, `costoTotal`.

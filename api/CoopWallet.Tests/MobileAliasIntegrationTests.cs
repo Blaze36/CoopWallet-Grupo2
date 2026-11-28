@@ -128,7 +128,7 @@ public sealed class MobileAliasIntegrationTests
     }
 
     [Fact]
-    public async Task Mobile_accounts_array_and_movements_accept_own_guid_or_account_number()
+    public async Task Mobile_accounts_items_page_and_movements_accept_own_guid_or_account_number()
     {
         using var factory = new CoopWalletApiFactory();
         using var client = factory.CreateClient();
@@ -137,8 +137,14 @@ public sealed class MobileAliasIntegrationTests
         var accountsResponse = await client.SendAsync(accountsRequest);
         Assert.Equal(HttpStatusCode.OK, accountsResponse.StatusCode);
         using var accounts = JsonDocument.Parse(await accountsResponse.Content.ReadAsStringAsync());
-        Assert.Equal(JsonValueKind.Array, accounts.RootElement.ValueKind);
-        var account = accounts.RootElement.EnumerateArray().Single();
+        Assert.Equal(JsonValueKind.Object, accounts.RootElement.ValueKind);
+        Assert.Equal(JsonValueKind.Array, accounts.RootElement.GetProperty("items").ValueKind);
+        Assert.Equal(1, accounts.RootElement.GetProperty("pageNumber").GetInt32());
+        Assert.Equal(20, accounts.RootElement.GetProperty("pageSize").GetInt32());
+        Assert.Equal(1, accounts.RootElement.GetProperty("totalItems").GetInt32());
+        Assert.Equal(1, accounts.RootElement.GetProperty("totalPages").GetInt32());
+        Assert.False(accounts.RootElement.GetProperty("hasNextPage").GetBoolean());
+        var account = accounts.RootElement.GetProperty("items").EnumerateArray().Single();
         Assert.Equal("001-000001", account.GetProperty("id").GetString());
         Assert.Equal(account.GetProperty("id").GetString(), account.GetProperty("numeroCuenta").GetString());
         Assert.Equal("Ahorros", account.GetProperty("tipoCuenta").GetString());

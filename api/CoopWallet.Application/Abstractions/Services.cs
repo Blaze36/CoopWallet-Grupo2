@@ -18,7 +18,7 @@ public interface IAccountService
 {
     Task<AccountResponse> GetMyAccountAsync(Guid memberId, CancellationToken cancellationToken = default);
     Task<PagedResult<MovementResponse>> GetMyMovementsAsync(Guid memberId, MovementQuery query, CancellationToken cancellationToken = default);
-    Task<IReadOnlyList<MobileAccountResponse>> GetMyAccountsAsync(Guid memberId, CancellationToken cancellationToken = default);
+    Task<PagedResult<MobileAccountResponse>> GetMyAccountsAsync(Guid memberId, int pageNumber, int pageSize, CancellationToken cancellationToken = default);
     Task<PagedResult<MovementResponse>> GetMyAccountMovementsAsync(Guid memberId, string accountIdOrNumber, MobileMovementQuery query, CancellationToken cancellationToken = default);
 }
 

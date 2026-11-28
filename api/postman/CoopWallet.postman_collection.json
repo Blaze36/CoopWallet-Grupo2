@@ -621,8 +621,9 @@
           "response": []
         },
         {
-          "name": "Accounts array",
-          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/cuentas" },
+          "name": "Accounts page with items array",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const r = pm.response.json();", "pm.test('Paginated accounts object', () => {", "  pm.expect(r).to.have.property('items').that.is.an('array');", "  pm.expect(r).to.have.property('totalItems').that.is.a('number');", "  pm.expect(r.items[0]).to.include.keys('id', 'numeroCuenta', 'saldo', 'tipoCuenta', 'moneda', 'accountId');", "});"] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/cuentas?pageNumber=1&pageSize=20" },
           "response": []
         },
         {

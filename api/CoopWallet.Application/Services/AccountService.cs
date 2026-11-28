@@ -15,22 +15,26 @@ public sealed class AccountService(IAccountRepository accounts, IMovementReposit
         return new AccountResponse(account.Id, account.AccountNumber, account.Balance, account.Currency, member.FullName);
     }
 
-    public async Task<IReadOnlyList<MobileAccountResponse>> GetMyAccountsAsync(Guid memberId, CancellationToken cancellationToken = default)
+    public async Task<PagedResult<MobileAccountResponse>> GetMyAccountsAsync(Guid memberId, int pageNumber, int pageSize, CancellationToken cancellationToken = default)
     {
+        (pageNumber, pageSize) = InputGuard.Pagination(pageNumber, pageSize);
         var account = await accounts.GetByMemberIdAsync(memberId, cancellationToken: cancellationToken) ??
             throw new AppException(404, "account_not_found", "No tienes una cuenta asociada.");
-        return
-        [
-            new MobileAccountResponse
-            {
-                Id = account.AccountNumber,
-                NumeroCuenta = account.AccountNumber,
-                Saldo = account.Balance,
-                TipoCuenta = "Ahorros",
-                Moneda = "HNL",
-                AccountId = account.Id
-            }
-        ];
+        MobileAccountResponse[] items = pageNumber == 1
+            ?
+            [
+                new MobileAccountResponse
+                {
+                    Id = account.AccountNumber,
+                    NumeroCuenta = account.AccountNumber,
+                    Saldo = account.Balance,
+                    TipoCuenta = "Ahorros",
+                    Moneda = "HNL",
+                    AccountId = account.Id
+                }
+            ]
+            : [];
+        return new PagedResult<MobileAccountResponse>(items, pageNumber, pageSize, 1);
     }
 
     public async Task<PagedResult<MovementResponse>> GetMyMovementsAsync(Guid memberId, MovementQuery query, CancellationToken cancellationToken = default)

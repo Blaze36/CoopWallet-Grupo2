@@ -57,9 +57,9 @@ Assert-True ($ready.status -eq "Healthy") "Readiness check failed."
 
 $socio = (Send-Api -Method POST -Path "/api/auth/login" -Body @{ email = "socio@coopwallet.test"; password = "Socio123!" }).Content | ConvertFrom-Json
 Assert-True ($socio.accessToken -and $socio.user.id) "Socio login/user mapping failed."
-$accounts = @((Send-Api -Method GET -Path "/api/cuentas" -Token $socio.accessToken).Content | ConvertFrom-Json)
-Assert-True ($accounts.Count -eq 1) "Account array alias failed."
-$account = $accounts[0]
+$accountPage = (Send-Api -Method GET -Path "/api/cuentas?pageNumber=1&pageSize=20" -Token $socio.accessToken).Content | ConvertFrom-Json
+Assert-True ($accountPage.totalItems -eq 1 -and $accountPage.items.Count -eq 1) "Paginated account items alias failed."
+$account = $accountPage.items[0]
 Assert-True ($account.id -eq $account.numeroCuenta -and $account.tipoCuenta -eq "Ahorros") "Account aliases failed."
 Write-Host "Account: $($account.numeroCuenta), balance HNL $($account.saldo)"
 $movements = (Send-Api -Method GET -Path "/api/cuentas/$($account.id)/movimientos?desde=2000-01-01T00:00:00Z&hasta=2100-01-01T00:00:00Z" -Token $socio.accessToken).Content | ConvertFrom-Json
