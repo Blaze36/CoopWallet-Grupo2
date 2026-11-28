@@ -1,0 +1,58 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.user
+*.suo
+*.pfx
+*.p12
+*.jks
+*.keystore
+*.pem
+*.key
+gradle.properties
+local.properties
+google-services.json
+signing/
+
+# .NET
+**/bin/
+**/obj/
+**/TestResults/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+artifacts/
+coverage/
+
+# Android
+**/.gradle/
+**/build/
+**/captures/
+*.apk
+*.aab
+*.apks
+
+# Python / office tools
+__pycache__/
+*.pyc
+.venv/
+~$*
+
+# Delivery archives are distributed separately, not committed
+deliverables/*.zip
+deliverables/*.pdf
+deliverables/*.docx
+deliverables/*.pptx
+deliverables/*.apk
+deliverables/*.aab
+deliverables/*.mp4
+
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
