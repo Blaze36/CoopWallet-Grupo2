@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="CoopWallet.Api/CoopWallet.Api.csproj" />
+  <Project Path="CoopWallet.Application/CoopWallet.Application.csproj" />
+  <Project Path="CoopWallet.Domain/CoopWallet.Domain.csproj" />
+  <Project Path="CoopWallet.Infrastructure/CoopWallet.Infrastructure.csproj" />
+  <Project Path="CoopWallet.Tests/CoopWallet.Tests.csproj" />
+</Solution>

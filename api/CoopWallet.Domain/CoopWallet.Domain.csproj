@@ -1,0 +1,5 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>CoopWallet entities, enums and business rules. No framework dependencies.</Description>
+  </PropertyGroup>
+</Project>

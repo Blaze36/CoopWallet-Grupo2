@@ -1,0 +1,741 @@
+{
+  "info": {
+    "name": "CoopWallet API",
+    "description": "Academic cooperative wallet API. DemoMode must be explicitly enabled for demoVerificationCode/demoOtp. Loans are simulated prototypes, not real lending offers.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5080", "type": "string" },
+    { "key": "apiBaseUrl", "value": "http://localhost:5080", "type": "string" },
+    { "key": "API_BASE_URL", "value": "http://localhost:5080", "type": "string" },
+    { "key": "accessToken", "value": "", "type": "string" },
+    { "key": "refreshToken", "value": "", "type": "string" },
+    { "key": "notificationId", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Health and documentation",
+      "item": [
+        {
+          "name": "Service info",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/" },
+          "response": []
+        },
+        {
+          "name": "Liveness",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/health/live" },
+          "response": []
+        },
+        {
+          "name": "Readiness",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/health/ready" },
+          "response": []
+        },
+        {
+          "name": "OpenAPI JSON",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/swagger/v1/swagger.json" },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register (DemoMode returns verification code)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.demoVerificationCode) {",
+                  "  pm.collectionVariables.set('verificationCode', response.demoVerificationCode);",
+                  "  pm.environment.set('verificationCode', response.demoVerificationCode);",
+                  "}",
+                  "pm.test('Created', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"memberNumber\": \"{{memberNumber}}\",\n  \"fullName\": \"{{fullName}}\",\n  \"email\": \"nuevo-{{memberNumber}}@test.local\",\n  \"password\": \"{{newPassword}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/auth/registro"
+          },
+          "response": []
+        },
+        {
+          "name": "Verify email",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"nuevo-{{memberNumber}}@test.local\",\n  \"code\": \"{{verificationCode}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/auth/verificar"
+          },
+          "response": []
+        },
+        {
+          "name": "Login as Socio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.accessToken) {",
+                  "  pm.collectionVariables.set('accessToken', response.accessToken);",
+                  "  pm.collectionVariables.set('refreshToken', response.refreshToken);",
+                  "  pm.environment.set('accessToken', response.accessToken);",
+                  "  pm.environment.set('refreshToken', response.refreshToken);",
+                  "}",
+                  "pm.test('OK', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{socioEmail}}\",\n  \"password\": \"{{socioPassword}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          },
+          "response": []
+        },
+        {
+          "name": "Login as OficialCreditos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.accessToken) {",
+                  "  pm.collectionVariables.set('accessToken', response.accessToken);",
+                  "  pm.collectionVariables.set('refreshToken', response.refreshToken);",
+                  "  pm.environment.set('accessToken', response.accessToken);",
+                  "  pm.environment.set('refreshToken', response.refreshToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{oficialEmail}}\",\n  \"password\": \"{{oficialPassword}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          },
+          "response": []
+        },
+        {
+          "name": "Login as Administrador",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.accessToken) {",
+                  "  pm.collectionVariables.set('accessToken', response.accessToken);",
+                  "  pm.collectionVariables.set('refreshToken', response.refreshToken);",
+                  "  pm.environment.set('accessToken', response.accessToken);",
+                  "  pm.environment.set('refreshToken', response.refreshToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh token (rotates)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.accessToken) {",
+                  "  pm.collectionVariables.set('accessToken', response.accessToken);",
+                  "  pm.collectionVariables.set('refreshToken', response.refreshToken);",
+                  "  pm.environment.set('accessToken', response.accessToken);",
+                  "  pm.environment.set('refreshToken', response.refreshToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/auth/refresh"
+          },
+          "response": []
+        },
+        {
+          "name": "Forgot password",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{socioEmail}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/auth/olvidar-contrasena"
+          },
+          "response": []
+        },
+        {
+          "name": "Reset password (copy resetCode from in-app notifications in DemoMode)",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{socioEmail}}\",\n  \"code\": \"{{resetCode}}\",\n  \"newPassword\": \"{{newPassword}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/auth/restablecer-contrasena"
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/auth/logout"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Accounts",
+      "item": [
+        {
+          "name": "My account",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/cuentas/mia" },
+          "response": []
+        },
+        {
+          "name": "My movements",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/cuentas/mis-movimientos?pageNumber=1&pageSize=20&type=transferDebit",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cuentas", "mis-movimientos"],
+              "query": [
+                { "key": "pageNumber", "value": "1" },
+                { "key": "pageSize", "value": "20" },
+                { "key": "type", "value": "transferDebit" }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Transfers",
+      "item": [
+        {
+          "name": "Generate transfer OTP",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.transferId) {",
+                  "  pm.collectionVariables.set('transferId', response.transferId);",
+                  "  pm.collectionVariables.set('otp', response.demoOtp || '');",
+                  "  pm.environment.set('transferId', response.transferId);",
+                  "  pm.environment.set('otp', response.demoOtp || '');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"destinationAccountNumber\": \"{{destinationAccountNumber}}\",\n  \"amount\": {{transferAmount}},\n  \"description\": \"Transferencia de demostración\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/transferencias/otp"
+          },
+          "response": []
+        },
+        {
+          "name": "Confirm transfer (Idempotency-Key required)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{idempotencyKey}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"otp\": \"{{otp}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/transferencias/{{transferId}}/confirmar"
+          },
+          "response": []
+        },
+        {
+          "name": "Download PDF receipt",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/transferencias/{{transferId}}/recibo.pdf" },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Loans (simulated prototype)",
+      "item": [
+        {
+          "name": "Simulate personal loan",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/prestamos/simulacion?amount=5000&termMonths=12&tipoPrestamo=personal",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "prestamos", "simulacion"],
+              "query": [
+                { "key": "amount", "value": "5000" },
+                { "key": "termMonths", "value": "12" },
+                { "key": "tipoPrestamo", "value": "personal" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Simulate consumption loan",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/prestamos/simulacion?amount=10000&termMonths=24&tipoPrestamo=consumo",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "prestamos", "simulacion"],
+              "query": [
+                { "key": "amount", "value": "10000" },
+                { "key": "termMonths", "value": "24" },
+                { "key": "tipoPrestamo", "value": "consumo" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Apply for loan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.id) {",
+                  "  pm.collectionVariables.set('loanId', response.id);",
+                  "  pm.environment.set('loanId', response.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 5000,\n  \"termMonths\": 12,\n  \"tipoPrestamo\": \"personal\",\n  \"purpose\": \"Capital de trabajo para pequeño comercio\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/prestamos/solicitudes"
+          },
+          "response": []
+        },
+        {
+          "name": "My loan applications",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/prestamos/mis-solicitudes?pageNumber=1&pageSize=20" },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Credit officer",
+      "item": [
+        {
+          "name": "Pending loan applications",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/creditos/pendientes?pageNumber=1&pageSize=20" },
+          "response": []
+        },
+        {
+          "name": "Approve loan with comment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approved\": true,\n  \"comment\": \"Solicitud aprobada para la demostración académica\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/creditos/solicitudes/{{loanId}}/decision"
+          },
+          "response": []
+        },
+        {
+          "name": "Reject another loan with comment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approved\": false,\n  \"comment\": \"Capacidad de pago insuficiente en la simulación\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/creditos/solicitudes/{{loanId}}/decision"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Administration",
+      "item": [
+        {
+          "name": "List members",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/miembros?pageNumber=1&pageSize=20&search=SOC&blocked=false&role=Socio",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "miembros"],
+              "query": [
+                { "key": "pageNumber", "value": "1" },
+                { "key": "pageSize", "value": "20" },
+                { "key": "search", "value": "SOC" },
+                { "key": "blocked", "value": "false" },
+                { "key": "role", "value": "Socio" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Block member",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isBlocked\": true,\n  \"reason\": \"Cuenta bloqueada para demostración académica\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/admin/miembros/{{socio2MemberId}}/bloqueo"
+          },
+          "response": []
+        },
+        {
+          "name": "Unblock member",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isBlocked\": false,\n  \"reason\": \"Cuenta habilitada nuevamente para demostración\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/admin/miembros/{{socio2MemberId}}/bloqueo"
+          },
+          "response": []
+        },
+        {
+          "name": "Transaction report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/reportes/transacciones?pageNumber=1&pageSize=20&type=transferDebit",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "reportes", "transacciones"],
+              "query": [
+                { "key": "pageNumber", "value": "1" },
+                { "key": "pageSize", "value": "20" },
+                { "key": "type", "value": "transferDebit" }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Mobile-compatible aliases (assignment)",
+      "item": [
+        {
+          "name": "Register with Spanish fields",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const r = pm.response.json();", "if (r.demoVerificationCode) { pm.collectionVariables.set('verificationCode', r.demoVerificationCode); pm.environment.set('verificationCode', r.demoVerificationCode); }"] } }],
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"{{fullName}}\",\n  \"email\": \"nuevo-{{memberNumber}}@test.local\",\n  \"password\": \"{{newPassword}}\",\n  \"numeroSocio\": \"{{memberNumber}}\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/auth/register"
+          },
+          "response": []
+        },
+        {
+          "name": "Verify email with codigo/token",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"nuevo-{{memberNumber}}@test.local\",\n  \"codigo\": \"{{verificationCode}}\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/auth/verify-email"
+          },
+          "response": []
+        },
+        {
+          "name": "Login and map member/user",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const r = pm.response.json();", "if (r.accessToken) { pm.collectionVariables.set('accessToken', r.accessToken); pm.collectionVariables.set('refreshToken', r.refreshToken); pm.environment.set('accessToken', r.accessToken); pm.environment.set('refreshToken', r.refreshToken); }"] } }],
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"{{socioEmail}}\",\n  \"password\": \"{{socioPassword}}\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/auth/login"
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh with token alias",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const r = pm.response.json();", "if (r.accessToken) { pm.collectionVariables.set('accessToken', r.accessToken); pm.collectionVariables.set('refreshToken', r.refreshToken); pm.environment.set('accessToken', r.accessToken); pm.environment.set('refreshToken', r.refreshToken); }"] } }],
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"token\": \"{{refreshToken}}\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/auth/refresh"
+          },
+          "response": []
+        },
+        {
+          "name": "Forgot password",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"correo\": \"{{socioEmail}}\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/auth/forgot-password"
+          },
+          "response": []
+        },
+        {
+          "name": "Reset password with codigo/nuevaPassword",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"correo\": \"{{socioEmail}}\",\n  \"codigo\": \"{{resetCode}}\",\n  \"nuevaPassword\": \"{{newPassword}}\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/auth/reset-password"
+          },
+          "response": []
+        },
+        {
+          "name": "Logout with token alias",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"token\": \"{{refreshToken}}\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/auth/logout"
+          },
+          "response": []
+        },
+        {
+          "name": "Accounts array",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/cuentas" },
+          "response": []
+        },
+        {
+          "name": "Movements by account number",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/cuentas/001-000001/movimientos?desde=2000-01-01T00:00:00Z&hasta=2100-01-01T00:00:00Z&pageSize=20" },
+          "response": []
+        },
+        {
+          "name": "Transfer OTP with Spanish fields",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const r = pm.response.json();", "if (r.transferId) { pm.collectionVariables.set('transferId', r.transferId); pm.collectionVariables.set('otp', r.demoOtp || ''); pm.environment.set('transferId', r.transferId); pm.environment.set('otp', r.demoOtp || ''); }"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"cuentaOrigenId\": \"001-000001\",\n  \"cuentaDestinoId\": \"{{destinationAccountNumber}}\",\n  \"monto\": {{transferAmount}}\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/transferencias/otp"
+          },
+          "response": []
+        },
+        {
+          "name": "Confirm latest OTP via POST transferencias",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{idempotencyKey}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"cuentaOrigenId\": \"001-000001\",\n  \"cuentaDestinoId\": \"{{destinationAccountNumber}}\",\n  \"monto\": {{transferAmount}},\n  \"otp\": \"{{otp}}\",\n  \"idempotencyKey\": \"{{idempotencyKey}}\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/transferencias"
+          },
+          "response": []
+        },
+        {
+          "name": "PDF comprobante",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/transferencias/{{transferId}}/comprobante" },
+          "response": []
+        },
+        {
+          "name": "Simulate loan",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"tipo\": \"personal\",\n  \"monto\": 5000,\n  \"meses\": 12\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/prestamos/simular"
+          },
+          "response": []
+        },
+        {
+          "name": "Get own/pending loan applications",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/prestamos/solicitudes?pageNumber=1&pageSize=20" },
+          "response": []
+        },
+        {
+          "name": "Apply for loan with default purpose",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const r = pm.response.json();", "if (r.id) { pm.collectionVariables.set('loanId', r.id); pm.environment.set('loanId', r.id); }"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"tipo\": \"personal\",\n  \"monto\": 5000,\n  \"meses\": 12\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/prestamos/solicitudes"
+          },
+          "response": []
+        },
+        {
+          "name": "Officer decision (OficialCreditos only)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"decision\": \"Aprobada\",\n  \"comentario\": \"Aprobado para demostración académica\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/prestamos/solicitudes/{{loanId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Admin socios",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/admin/socios?pageNumber=1&pageSize=20" },
+          "response": []
+        },
+        {
+          "name": "Admin block with default reason",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"bloqueado\": true\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/admin/socios/{{socio2MemberId}}/bloqueo"
+          },
+          "response": []
+        },
+        {
+          "name": "Admin transactions",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/admin/transacciones?pageNumber=1&pageSize=20" },
+          "response": []
+        },
+        {
+          "name": "Notifications",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/notificaciones?pageNumber=1&pageSize=20" },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "My in-app notifications",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/notificaciones/mias?pageNumber=1&pageSize=20&unreadOnly=true" },
+          "response": []
+        },
+        {
+          "name": "Mark notification read",
+          "request": { "method": "POST", "header": [], "url": "{{baseUrl}}/api/notificaciones/{{notificationId}}/leida" },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

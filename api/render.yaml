@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: coopwallet-api
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: ./api
+    healthCheckPath: /health/ready
+    autoDeploy: true
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: Database__Path
+        value: /tmp/coopwallet.db
+      - key: DemoMode__Enabled
+        value: "true"
+      - key: Seed__Enabled
+        value: "true"
+      - key: Swagger__Enabled
+        value: "true"
+      - key: Jwt__Issuer
+        value: CoopWallet
+      - key: Jwt__Audience
+        value: CoopWalletClient
+      - key: Jwt__AccessTokenMinutes
+        value: "15"
+      - key: Jwt__RefreshTokenDays
+        value: "7"
+      - key: Jwt__Key
+        generateValue: true

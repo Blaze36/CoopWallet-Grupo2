@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.env
+*.pfx
+*.p12
+secrets.json
+postman/.local/
+TestResults/
