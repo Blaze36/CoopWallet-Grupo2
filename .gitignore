@@ -41,14 +41,8 @@ __pycache__/
 .venv/
 ~$*
 
-# Delivery archives are distributed separately, not committed
-deliverables/*.zip
-deliverables/*.pdf
-deliverables/*.docx
-deliverables/*.pptx
-deliverables/*.apk
-deliverables/*.aab
-deliverables/*.mp4
+# Delivery artifacts are distributed through GitHub Releases/local package, not committed
+deliverables/
 
 # OS / editor
 Thumbs.db

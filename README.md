@@ -1,6 +1,8 @@
 # CoopWallet — Grupo 2, Proyecto 8
 
-Billetera digital académica para los socios de la **Cooperativa Mixta La Esperanza**. Proyecto de **PMO-0602 Programación Móvil I**, carrera de Ingeniería en Computación.
+Billetera digital académica para los socios de la **Cooperativa Mixta La Esperanza**. Proyecto de **PMO-0602 Programación Móvil I**, carrera de Ingeniería en Computación de la **Universidad Tecnológica de Honduras (UTH)**.
+
+**Grupo 2:** Oliver Claudio Avila Castillo y Ovidio Isai Castillo Mejía.
 
 > **Entorno de demostración:** esta implementación está orientada a la evaluación académica. No procesa dinero real ni sustituye el sistema financiero oficial de una cooperativa. Los datos, correos, OTP y notificaciones de la demostración están aislados.
 
@@ -71,14 +73,16 @@ Las instrucciones detalladas están en `mobile/README.md` y `api/README.md`.
 
 ## Estado de entrega
 
-- API pública: **[COMPLETAR URL]**
-- Swagger público: **[COMPLETAR URL]**
+- API pública: https://coopwallet-api.onrender.com
+- Swagger público: https://coopwallet-api.onrender.com/swagger/index.html
 - Repositorio: https://github.com/Blaze36/CoopWallet-Grupo2
-- Google Play: **[COMPLETAR ENLACE O ESTADO]**
+- Descarga pública del APK: https://github.com/Blaze36/CoopWallet-Grupo2/releases/download/v1.0.0/CoopWallet-v1.0.0.apk
+- Release completa: https://github.com/Blaze36/CoopWallet-Grupo2/releases/tag/v1.0.0
+- Google Play: no publicado; es opcional y exige una cuenta de desarrollador de US$25.
 - APK firmado: `deliverables/CoopWallet-v1.0.0.apk`
-- AAB para Play: `deliverables/CoopWallet-v1.0.0.aab`
+- AAB preparado para una futura publicación: `deliverables/CoopWallet-v1.0.0.aab`
 
-La instalación directa del APK es válida para la entrega académica. Google Play exige además una cuenta de desarrollador, declaraciones de contenido, política de privacidad pública, credenciales de revisión y, para cuentas personales nuevas, 12 probadores durante 14 días antes de solicitar acceso a producción.
+La instalación directa del APK y el repositorio público cumplen la entrega académica sin costo. Google Play se reserva como opción futura porque su cuenta de desarrollador tiene un pago único obligatorio de US$25 y añade declaraciones, revisión y requisitos de probadores.
 
 ## Trabajo en equipo y defensa
 

@@ -122,7 +122,7 @@ When disabled:
 
 ## Endpoint table
 
-Base URL is supplied by the environment; set `API_BASE_URL`/Postman `baseUrl` when available. All business routes use `/api`.
+Public demo API: `https://coopwallet-api.onrender.com`. Swagger: `https://coopwallet-api.onrender.com/swagger/index.html`. Set `API_BASE_URL`/Postman `baseUrl` to this URL for the deployed environment. All business routes use `/api`.
 
 | Method | Endpoint | Auth | Purpose / key input |
 |---|---|---|---|
