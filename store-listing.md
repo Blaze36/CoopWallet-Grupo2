@@ -11,7 +11,7 @@
 - **Precio:** Gratis
 - **Package:** `com.coopwallet.app`
 - **Versión:** `1.0.0` (`versionCode: 1`)
-- **Correo de soporte:** [COMPLETAR CORREO REAL]
+- **Correo de soporte:** oliveravila3w@gmail.com
 - **Sitio web:** [COMPLETAR URL]
 - **Política de privacidad pública:** https://blaze36.github.io/CoopWallet-Grupo2/privacy.html
 - **Sitio del proyecto:** https://blaze36.github.io/CoopWallet-Grupo2/
@@ -36,7 +36,14 @@ Con CoopWallet puedes:
 
 La aplicación incluye acceso por roles para socios, oficiales de créditos y administradores, además de bloqueo temporal por intentos fallidos y desbloqueo biométrico cuando el dispositivo lo admite.
 
-**Importante:** esta versión es un prototipo académico. Opera exclusivamente con datos y saldos simulados; no mueve dinero real, no es una cuenta bancaria y no representa oficialmente a ninguna institución financiera.
+### Condiciones de los préstamos simulados
+
+- **Préstamo personal:** tasa anual fija de 18 %; plazos de 6 a 36 meses; sin comisiones en el simulador.
+- **Préstamo de consumo:** tasa anual fija de 15 %; plazos de 6 a 24 meses; sin comisiones en el simulador.
+- **Ejemplo representativo:** L 10,000 a 18 % anual durante 24 meses, con cuota fija estimada de L 499.31 y costo total estimado de L 11,983.44. El resultado final depende del monto y plazo seleccionados.
+- Las cuotas son estimaciones para demostración y no constituyen una oferta de crédito.
+
+**Importante:** esta versión es un prototipo académico. Opera exclusivamente con datos y saldos simulados; no mueve dinero real, no otorga préstamos, no es una cuenta bancaria y no representa oficialmente a ninguna institución financiera.
 
 ## Credenciales para revisión de Google
 

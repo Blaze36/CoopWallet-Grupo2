@@ -4,7 +4,7 @@ CoopWallet es un prototipo académico con datos simulados. No se deben cargar da
 
 ## Reporte responsable
 
-Para reportar una vulnerabilidad, escribe a **[COMPLETAR CORREO DEL GRUPO]** e incluye pasos de reproducción, impacto y versión. No publiques credenciales, tokens ni datos personales en issues públicos.
+Para reportar una vulnerabilidad, escribe a **oliveravila3w@gmail.com** e incluye pasos de reproducción, impacto y versión. No publiques credenciales, tokens ni datos personales en issues públicos.
 
 ## Secretos
 
