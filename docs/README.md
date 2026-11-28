@@ -2,13 +2,17 @@
 
 Prototipo académico del **Grupo 2 — Proyecto CoopWallet**, Honduras.  
 Curso: **PMO-0602 Programación Móvil I · Proyecto 8** · Código **4972050-39243000**.  
+Estudiantes: **Oliver Claudio Avila Castillo; Ovidio Isai Castillo Mejía**.  
 Soporte y privacidad: **oliveravila3w@gmail.com**.
 
 ## Enlaces confirmados
 
 - Repositorio: https://github.com/Blaze36/CoopWallet-Grupo2
 - Privacidad: https://blaze36.github.io/CoopWallet-Grupo2/privacy.html
-- API planificada: https://coopwallet-api.onrender.com `[PENDIENTE DE VERIFICACIÓN]`
+- API LIVE: https://coopwallet-api.onrender.com
+- Swagger LIVE: https://coopwallet-api.onrender.com/swagger/index.html
+- Release v1.0.0: https://github.com/Blaze36/CoopWallet-Grupo2/releases/tag/v1.0.0
+- APK v1.0.0: https://github.com/Blaze36/CoopWallet-Grupo2/releases/download/v1.0.0/CoopWallet-v1.0.0.apk
 
 ## Stack documentado
 
@@ -49,4 +53,4 @@ En `deliverables/`:
 
 ## Estado y límites
 
-El código puede existir sin que las pruebas académicas o la publicación estén verificadas. No se inventan resultados, capturas, nombres, fechas ni cuentas. Las maquetas se etiquetan como conceptuales. El sistema de archivos gratuito de Render puede reiniciarse al quedar inactivo: SQLite sirve para la demostración, no como persistencia durable de datos financieros reales.
+Resultados verificados: API LIVE y smoke público aprobado; `dotnet test` Release **51/51**; Android **19/19**; lint **0 errores**; Release **0 advertencias/errores**; APK v1.0.0 firmado v2/v3, alineado a 16 KB y público. OpenAPI tiene **39 paths**; se verificaron **401** sin token y **403** para Socio en ruta administrativa. La suite .NET consta en `docs/evidence/api-tests.trx` con fecha **2026-11-28 11:28 (UTC-06:00)** y máquina NZXT; SO/parche exactos y ambiente Android quedan `[COMPLETAR ENTORNO]`. La captura real de Swagger está en `docs/evidence/swagger-public.png` con fecha de captura `[COMPLETAR FECHA DE CAPTURA]`. No se reporta cobertura ni evidencia en dispositivo. La entrega académica usa **APK firmado + GitHub Release público**. Google Play no se creará por el fee de **US$25** y queda opcional/futura. Las maquetas siguen siendo conceptuales. Render es efímero: SQLite sirve para demo, no para datos financieros reales.

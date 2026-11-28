@@ -7,9 +7,9 @@
 
 ## Página 1. Portada
 
-![Logotipo de proyecto CoopWallet; no es un emblema universitario.](assets/logo.png)
+![Logotipo UTH autorizado](assets/universidad-uth.png) ![Logotipo CoopWallet](assets/logo.png)
 
-*Logotipo de proyecto CoopWallet; no es un emblema universitario.*
+*Logotipo autorizado de la Universidad Tecnológica de Honduras (UTH) y logotipo de proyecto CoopWallet.*
 
 **INFORME TÉCNICO**
 
@@ -23,12 +23,13 @@ Billetera digital nativa para la Cooperativa Mixta La Esperanza
 | Curso | PMO-0602 Programación Móvil I |
 | Grupo / Proyecto | Grupo 2 · Proyecto 8 |
 | Código de fuente | 4972050-39243000 |
-| Estudiante(s) | [COMPLETAR NOMBRE(S) DEL(LOS) ESTUDIANTE(S)] |
+| Estudiante(s) | Oliver Claudio Avila Castillo; Ovidio Isai Castillo Mejía |
+| Número(s) de cuenta | [COMPLETAR NÚMERO(S) DE CUENTA] |
 | Docente | [COMPLETAR NOMBRE DEL DOCENTE] |
-| Universidad | [COMPLETAR NOMBRE DE LA UNIVERSIDAD] |
+| Universidad | Universidad Tecnológica de Honduras (UTH) |
 | Fecha | [COMPLETAR FECHA] |
 
-> **Nota:** Los campos entre corchetes son obligatorios para la entrega final. No se han añadido nombres, fechas, logotipos institucionales, cuentas, capturas ni enlaces públicos inventados.
+> **Nota:** Los campos entre corchetes son obligatorios para la entrega final. El logo UTH procede de la fuente autorizada de la asignación. No se han inventado nombres, fechas, otros logotipos, cuentas, capturas ni enlaces públicos.
 
 
 ---
@@ -44,7 +45,7 @@ La autenticación utiliza acceso JWT de 15 minutos, tokens de renovación rotati
 | Parámetro | Valor de requerimiento |
 | --- | --- |
 | Población objetivo | 3,500 miembros |
-| Transferencias | Hasta Lps. 10,000 acumulados por día sin comisión; exceso sujeto a política aprobada |
+| Transferencias | Hasta HNL 10,000 por cuenta origen y día UTC; exceso rechazado con daily_limit_exceeded |
 | Préstamo personal | Tasa anual máxima 18%; plazo máximo 36 meses |
 | Préstamo de consumo | Tasa anual máxima 15%; plazo máximo 24 meses |
 | Roles | Socio · OficialCreditos · Administrador |
@@ -52,7 +53,7 @@ La autenticación utiliza acceso JWT de 15 minutos, tokens de renovación rotati
 
 ### Declaración de uso de inteligencia artificial
 
-Se utilizó IA generativa para apoyar la redacción, estructuración, elaboración de diagramas originales y preparación de código de ejemplo. La IA no participó en decisiones de negocio de la cooperativa, aprobación académica, ejecución de pruebas reales ni despliegue. El equipo debe revisar cada afirmación, completar los marcadores y conservar evidencia propia de validación.
+Se utilizó IA generativa para asistir la codificación, la documentación y la configuración de despliegue, además de apoyar la redacción, la estructuración, los diagramas originales y los ejemplos de código. El grupo debe revisar, comprender y validar todo el código, la configuración y las evidencias, completar los marcadores y conservar evidencia propia. La IA no sustituye las decisiones de negocio de la cooperativa ni la aprobación académica, técnica o legal.
 
 | Control | Estado |
 | --- | --- |
@@ -61,7 +62,7 @@ Se utilizó IA generativa para apoyar la redacción, estructuración, elaboraci�
 | Aprobación académica | [COMPLETAR ESTADO DE APROBACIÓN] |
 | Repositorio público | https://github.com/Blaze36/CoopWallet-Grupo2 |
 | Página de privacidad | https://blaze36.github.io/CoopWallet-Grupo2/privacy.html |
-| API planificada | https://coopwallet-api.onrender.com [PENDIENTE DE VERIFICACIÓN] |
+| API LIVE / Swagger | https://coopwallet-api.onrender.com · https://coopwallet-api.onrender.com/swagger/index.html |
 | Evidencia de implementación | [COMPLETAR RUTA INTERNA DE EVIDENCIA] |
 
 
@@ -162,7 +163,7 @@ Para 3,500 miembros, un canal bien diseñado puede reducir consultas repetitivas
 | API REST .NET 10; EF Core 10; SQLite para la demo; PostgreSQL recomendado para producción | Migración completa del sistema legado sin inventario aprobado |
 | OTP y biometría local; panel de demostración; documentación y guion | Biometría en servidor, aprobación crediticia automática, publicación pública no autorizada |
 
-> **Nota:** Decisión pendiente: se interpreta Lps. 10,000 como acumulado diario gratuito. Mientras la cooperativa no defina comisión, rechazo o trato del exceso, el MVP bloqueará de forma conservadora la operación que exceda el remanente y mostrará el motivo. Esta regla debe aprobarse antes de publicar.
+> **Nota:** Regla verificada en la API: HNL 10,000 acumulados por cuenta origen y día UTC. El exceso se rechaza con daily_limit_exceeded; no se inventa una comisión. El tratamiento de reversiones sobre el acumulado sigue [COMPLETAR].
 
 ### 2.2 Criterios de éxito propuestos
 
@@ -196,8 +197,8 @@ Que un Socio consulte saldo, transferir dentro del límite, simular un préstamo
 | ID | Regla |
 | --- | --- |
 | RN-01 | Una transferencia debita una cuenta perteneciente al Socio autenticado y acredita una cuenta destino válida; ambas en Lps. |
-| RN-02 | El acumulado de transferencias completadas del día cooperativo determina el remanente gratuito de Lps. 10,000. |
-| RN-03 | El corte diario, zona horaria y tratamiento de reversiones se configuran con valor oficial [COMPLETAR POLÍTICA]. |
+| RN-02 | El acumulado de transferencias completadas por cuenta origen y día UTC determina el límite de HNL 10,000; el exceso se rechaza. |
+| RN-03 | La API verifica el límite al crear el OTP y de nuevo al confirmar; el tratamiento de reversiones sobre el acumulado está [COMPLETAR]. |
 | RN-04 | Préstamo personal: tasa anual ≤ 18% y plazo ≤ 36 meses. Consumo: tasa anual ≤ 15% y plazo ≤ 24 meses. |
 | RN-05 | La simulación es informativa; la aprobación requiere decisión del OficialCreditos y no se infiere de la elegibilidad. |
 | RN-06 | Montos decimales; no se usan punto flotante. El saldo no puede quedar negativo en una operación atómica. |
@@ -311,7 +312,7 @@ En CU-03, saldo insuficiente, cuenta inválida, sesión caducada o límite exced
 ### 7.1 Decisiones
 
 - Android usa Java 17, XML/Views, ViewBinding, ViewModel y LiveData con flujo unidireccional; la lógica financiera no reside en vistas.
-- La API expone contratos /api/v1; Application coordina casos de uso y Domain contiene reglas sin dependencias de frameworks.
+- La API expone contratos REST bajo /api; Application coordina casos de uso y Domain contiene reglas sin dependencias de frameworks.
 - Infrastructure implementa EF Core, JWT, OTP, PDF y logging. Las dependencias apuntan hacia Domain.
 - SQLite se usa en la demostración mediante EF Core 10; PostgreSQL se recomienda para producción. El proveedor PostgreSQL y la paridad de rendimiento siguen por validar.
 - Toda escritura financiera pasa por una transacción y una comprobación de idempotencia del lado servidor.
@@ -397,29 +398,30 @@ final class TransferUiState {
 
 | Método y ruta | Rol / propiedad | Propósito |
 | --- | --- | --- |
-| POST /api/v1/auth/login | Público | Validar credenciales y crear reto OTP |
-| POST /api/v1/auth/otp/verify | Público + reto | Emitir access y refresh tokens |
-| POST /api/v1/auth/refresh | Refresh token | Rotar y devolver nueva pareja |
-| POST /api/v1/auth/logout | Sesión | Revocar refresh actual |
-| POST /api/v1/auth/biometric/challenge | Autenticado | Reto corto para desbloqueo local |
-| GET /api/v1/me | Autenticado | Perfil, roles y estado |
-| GET /api/v1/accounts | Socio / propietario | Cuentas propias |
-| GET /api/v1/accounts/{id}/contributions | Propietario | Aportaciones de la cuenta |
-| POST /api/v1/transfers | Socio / cuenta propia | Ejecutar transferencia idempotente |
-| GET /api/v1/transfers/{id} | Propietario / auditado | Detalle y estado |
-| GET /api/v1/transfers/{id}/receipt.pdf | Propietario | Descargar comprobante |
-| GET /api/v1/loans/products | Autenticado | Catálogo personal/consumo |
-| POST /api/v1/loans/simulations | Autenticado | Calcular sin persistir aprobación |
-| POST /api/v1/loans | Socio | Crear solicitud idempotente |
-| GET /api/v1/loans / {id} | Propietario / asignado | Expediente y plan |
-| POST /api/v1/loans/{id}/decision | OficialCreditos | Aprobar/rechazar con motivo |
-| PATCH /api/v1/admin/members/{id}/roles | Administrador | Cambiar roles y auditar |
-| GET /api/v1/admin/audit-events | Administrador | Consultar eventos |
-| GET /health/live · /health/ready | Operador | Salud sin datos sensibles |
+| POST /api/auth/register · verify-email | Público | Registro y verificación móvil |
+| POST /api/auth/login · refresh · logout | Público / token | Sesión, rotación y revocación |
+| GET /api/cuentas | Socio | Arreglo de cuentas propias |
+| GET /api/cuentas/{id}/movimientos | Socio | Movimientos por GUID o número |
+| POST /api/transferencias/otp | Socio | Crear reto OTP de transferencia |
+| POST /api/transferencias | Socio | Confirmar con OTP e Idempotency-Key |
+| GET /api/transferencias/{id}/comprobante | Socio | PDF de operación propia |
+| GET /api/prestamos/simulacion | Autenticado | Ruta original de simulación |
+| POST /api/prestamos/simular | Autenticado | Alias móvil de simulación |
+| GET · POST /api/prestamos/solicitudes | Socio / Oficial | Listar o crear solicitudes |
+| PATCH /api/prestamos/solicitudes/{loanId} | OficialCreditos | Decisión y comentario |
+| GET /api/admin/socios | Administrador | Miembros con alias español |
+| PATCH /api/admin/socios/{memberId}/bloqueo | Administrador | Bloqueo y revocación |
+| GET /api/admin/transacciones | Administrador | Reporte financiero |
+| GET /api/notificaciones | Autenticado | Notificaciones in-app |
+| GET /health/live · /health/ready | Público | Liveness y readiness |
 
 ### 10.1 Convenciones
 
-API planificada: https://coopwallet-api.onrender.com [PENDIENTE DE VERIFICACIÓN]. Repositorio: https://github.com/Blaze36/CoopWallet-Grupo2. Autorización: Bearer <access_token>. POST financieros exigen Idempotency-Key y X-Correlation-ID. Respuestas JSON UTF-8; errores con code, message, fieldErrors y correlationId. La clave idempotente se conserva 24 horas como decisión inicial y se compara por hash canónico [COMPLETAR RETENCIÓN APROBADA].
+API LIVE: https://coopwallet-api.onrender.com. Swagger: https://coopwallet-api.onrender.com/swagger/index.html. Repositorio: https://github.com/Blaze36/CoopWallet-Grupo2. Rutas bajo /api; autorización Bearer. OpenAPI expone 39 paths con los alias requeridos; las plantillas pueden usar loanId o memberId. El error real contiene error.code, error.message y traceId. docs/API.md documenta rutas originales y alias.
+
+![Evidencia E1. Captura real de Swagger público: https://coopwallet-api.onrender.com/swagger/index.html · Fecha: [COMPLETAR FECHA DE CAPTURA].](evidence/swagger-public.png)
+
+*Evidencia E1. Captura real de Swagger público: https://coopwallet-api.onrender.com/swagger/index.html · Fecha: [COMPLETAR FECHA DE CAPTURA].*
 
 > **Nota:** Anexo contractual: 401 sesión inválida; 403 permiso denegado; 404 recurso no visible; 409 estado/conflicto/idempotencia; 422 regla de negocio; 429 límite de intentos. No devolver existencia de cuentas ajenas. El detalle completo está en docs/API.md.
 
@@ -438,7 +440,7 @@ API planificada: https://coopwallet-api.onrender.com [PENDIENTE DE VERIFICACIÓN
 | --- | --- |
 | Access token | JWT firmado; 15 min; issuer, audience, subject, roles y jti; validación estricta |
 | Refresh token | Opaco y aleatorio; hash en servidor; familia, expiración, rotación y revocación |
-| OTP | SMTP configurable; DemoMode explícito solo académico; hash, caducidad e intentos. Desactivar DemoMode en producción |
+| OTP | Transferencia: 5 minutos y 5 intentos; SMTP configurable; DemoMode solo académico y desactivado en producción |
 | Biometría | BiometricPrompt + Android Keystore; desbloqueo local; no reemplaza OTP ni se envía al servidor |
 
 ### 11.1 Renovación
@@ -462,11 +464,11 @@ Antes de ejecutar, la API busca la clave en el contexto del usuario y endpoint. 
 
 ### 12.2 Límite diario y concurrencia
 
-El remanente se calcula con operaciones completadas del día cooperativo y se protege con bloqueo de fila o nivel de aislamiento compatible con el proveedor. La validación y el débito ocurren en la misma transacción. Una transferencia revertida no recupera automáticamente el límite hasta que la política lo autorice. Las pruebas deben simular dos solicitudes simultáneas para el mismo remanente.
+El remanente se calcula con operaciones completadas por cuenta origen y día UTC, y se protege con tokens de concurrencia EF Core y transacción. La validación y el débito ocurren en la misma transacción. Una transferencia revertida no recupera automáticamente el límite hasta que la política lo autorice. Las pruebas deben simular dos solicitudes simultáneas para el mismo remanente.
 
 ### 12.3 OTP y biometría
 
-- OTP: SMTP es configurable; sin SMTP puede usarse DemoMode explícito y solo en demostración. Vigencia, intentos y reenvío: [COMPLETAR]. Nunca habilitar DemoMode en producción.
+- OTP de transferencia: cinco minutos y cinco intentos incorrectos. SMTP es configurable; sin SMTP puede usarse DemoMode explícito y solo en demostración. Nunca habilitar DemoMode en producción.
 - Biometría: solo desbloquea una credencial local protegida por Keystore; se ofrecen PIN/contraseña como alternativa accesible.
 - La biometría fallida no destruye datos; los reintentos y bloqueos se controlan sin filtrar información de cuenta.
 
@@ -528,7 +530,9 @@ Ante sospecha: contener sesiones/tokens, preservar evidencia, evaluar alcance, n
 
 | Figura | Recurso original | Página |
 | --- | --- | --- |
-| 1 | logo.svg / logo.png · logotipo no institucional | 1 |
+| — | universidad-uth.png · logotipo UTH autorizado | 1 |
+| E1 | evidence/swagger-public.png · captura real de Swagger | 13 |
+| 1 | logo.svg / logo.png · logotipo de proyecto | 1 |
 | 2 | architecture.svg / architecture.png | 10 |
 | 3 | mvvm.svg / mvvm.png | 11 |
 | 4 | er-diagram.svg / er-diagram.png | 12 |
@@ -611,7 +615,7 @@ var used = await db.Transfers
     .Where(t => t.CooperativeDay == day)
     .SumAsync(t => t.Amount, ct);
 if (command.Amount > FreeDailyLimit - used)
-    throw new BusinessRuleException("DAILY_FREE_LIMIT");
+    throw new BusinessRuleException("daily_limit_exceeded");
 
 await transferService.ExecuteAtomicAsync(command, requestHash, ct);
 await tx.CommitAsync(ct);
@@ -623,15 +627,15 @@ return Ok(transferService.LastResult);
 
 ---
 
-## Página 20. Pruebas unitarias e integrales
+## Página 20. Pruebas ejecutadas y casos unitarios
 
-*Los casos siguientes son especificaciones de prueba. Los resultados, coberturas y capturas se completarán únicamente con ejecución propia.*
+*Se distinguen los resultados Release verificados de las pruebas en emulador o dispositivo que aún requieren evidencia.*
 
 | ID | Caso unitario | Resultado esperado |
 | --- | --- | --- |
 | UT-01 | Monto nulo, cero o negativo en transferencia | Rechazo; sin llamada de red |
 | UT-02 | Acumulado diario 9,900 y monto 100 | Permitido; remanente 0 |
-| UT-03 | Acumulado 10,000 y monto 0.01 | Rechazo por límite en política conservadora |
+| UT-03 | Acumulado 10,000 y monto 0.01 | Rechazo daily_limit_exceeded |
 | UT-04 | Plazo personal 36 | Aceptado si tasa ≤ 18% |
 | UT-05 | Plazo personal 37 | Rechazo |
 | UT-06 | Plazo consumo 24 / 25 | 24 aceptado; 25 rechazo |
@@ -640,20 +644,21 @@ return Ok(transferService.LastResult);
 | UT-09 | Cálculo de cuota con tasa/plazo límite | Coincide con fórmula y precisión decimal |
 | UT-10 | Redondeo y suma de cuotas | Total cuadra sin diferencias no explicadas |
 
-| ID | Caso integral | Evidencia requerida |
+| Verificación | Resultado ejecutado | Estado |
 | --- | --- | --- |
-| IT-01 | Socio A solicita cuenta de Socio B | 403/404 según política; sin datos ajenos |
-| IT-02 | Doble POST con misma clave y cuerpo | Una operación; misma respuesta |
-| IT-03 | Misma clave con cuerpo distinto | 409; sin segunda operación |
-| IT-04 | Dos transferencias compiten por remanente | Como máximo una excede; saldo concilia |
-| IT-05 | OficialCreditos decide solicitud ajena no asignada | Denegado y auditado |
-| IT-06 | Descarga PDF propia / ajena | Propia permitida; ajena denegada |
-| IT-07 | Suite en SQLite y PostgreSQL | Resultados y diferencias documentados |
-| IT-08 | Caída de API y reintento controlado | Sin duplicado ni bucle de refresh |
+| API .NET Release | dotnet test: 51/51 aprobados | Verificado |
+| Android unitarias | JUnit: 19/19 aprobadas | Verificado |
+| Android lint | 0 errores | Verificado |
+| Android Release | 0 advertencias y 0 errores | Verificado |
+| APK v1.0.0 | Firma v2/v3 y alineación 16 KB | Verificado |
+| Smoke API público | Auth, cuentas, movimientos, OTP+idempotencia, PDF, préstamos, notificaciones, admin, refresh y logout | Aprobado |
+| Autorización HTTP | GET /api/cuentas sin token: HTTP 401; GET /api/admin/socios con Socio: HTTP 403 | Verificado |
+| OpenAPI público | 39 paths; alias de negocio requeridos presentes | Verificado |
+| Emulador / dispositivo | Evidencia de interfaz, biometría y rendimiento | [COMPLETAR] |
 
-### 17.1 Evidencia
+### 17.1 Fecha, ambiente y evidencia
 
-Ejecutor: [COMPLETAR]. Fecha: [COMPLETAR]. Ambiente: [COMPLETAR]. Dispositivo: [COMPLETAR]. Resultado global: [COMPLETAR]. Cobertura: [COMPLETAR]. Defectos abiertos: [COMPLETAR]. Los resultados no se presentan como logrados hasta que existan informes reproducibles y rutas de evidencia aprobadas.
+Suite .NET: 2026-11-28, 11:28 (UTC-06:00), según docs/evidence/api-tests.trx; máquina NZXT. SO y parche .NET exactos: [COMPLETAR]. Fecha y entorno Android: [COMPLETAR]. API de humo: https://coopwallet-api.onrender.com; fecha del smoke: [COMPLETAR]. No se reporta cobertura porcentual. Resultados en emulador/dispositivo físico: [COMPLETAR].
 
 
 ---
@@ -670,12 +675,12 @@ Ejecutor: [COMPLETAR]. Fecha: [COMPLETAR]. Ambiente: [COMPLETAR]. Dispositivo: [
 
 ### 18.1 Secuencia
 
-- Verificar la API planificada https://coopwallet-api.onrender.com [PENDIENTE]; configurar JWT, zona horaria, SMTP/FCM opcionales y DemoMode explícito, desactivado en producción.
+- API LIVE https://coopwallet-api.onrender.com y Swagger https://coopwallet-api.onrender.com/swagger/index.html; conservar health checks y configuración segura. DemoMode es académico y debe estar desactivado en producción.
 - Ejecutar migraciones EF Core con respaldo previo; validar disponibilidad del proveedor y extensiones requeridas.
 - Publicar API con configuración segura, TLS y health checks; verificar logs, métricas y alertas.
 - Compilar Android con keystore de release custodiado [COMPLETAR RESPONSABLE]; validar firma y permisos.
 - Realizar prueba de humo: login OTP, saldo, transferencia idempotente, simulación, decisión y PDF.
-- Aprobar publicación por [COMPLETAR APROBADOR] y registrar versión, artefactos y plan de reversión.
+- APK Release v1.0.0 público, firmado v2/v3 y alineado a 16 KB: https://github.com/Blaze36/CoopWallet-Grupo2/releases/download/v1.0.0/CoopWallet-v1.0.0.apk. Release: https://github.com/Blaze36/CoopWallet-Grupo2/releases/tag/v1.0.0. Google Play no se creará por el fee de US$25; es opcional y futuro.
 
 **Listado 4. Secuencia ilustrativa; rutas y comandos se adaptan al repositorio.**
 
@@ -706,17 +711,17 @@ SQLite con EF Core se usa para la demo; PostgreSQL se recomienda para producció
 
 | Resultado por verificar | Indicador / evidencia | Estado |
 | --- | --- | --- |
-| Acceso seguro | OTP, refresh rotativo y biometría local probados | [COMPLETAR] |
-| Cuentas y aportaciones | Datos sintéticos y permisos de propietario verificados | [COMPLETAR] |
-| Transferencias | Límite, duplicados, concurrencia y conciliación | [COMPLETAR] |
-| Préstamos | Tasas/plazos y decisiones auditadas | [COMPLETAR] |
-| Comprobantes | PDF autorizado, legible y sin secretos | [COMPLETAR] |
-| Calidad | Suite, análisis estático, accesibilidad y rendimiento | [COMPLETAR] |
-| Demo | Guion 3–5 min y evidencias reproducibles | [COMPLETAR] |
+| Acceso seguro | Smoke público: auth, refresh y logout aprobados | Verificado |
+| Cuentas y movimientos | Smoke público aprobado | Verificado |
+| Transferencias | OTP + idempotencia aprobadas en smoke | Verificado |
+| Préstamos y admin | Simulación, notificaciones y admin aprobados | Verificado |
+| Comprobantes | PDF aprobado en smoke | Verificado |
+| Calidad Release | 51/51 API; 19/19 Android; lint 0; build 0/0 | Verificado |
+| Demo y dispositivo | APK/Release públicos; evidencia de dispositivo | Parcial / [COMPLETAR] |
 
 ### 19.1 Limitaciones
 
-Este documento no verifica volumen real, tiempos actuales, satisfacción ni seguridad de la implementación existente. Las maquetas no sustituyen pruebas de usabilidad. La API planificada requiere verificación; la política de exceso, retención, jurisdicción, proveedores y SLA siguen pendientes y bloquean una publicación responsable.
+La API y el smoke público están verificados, y las suites Release tienen resultados ejecutados. No se han reportado cobertura, tiempos de respuesta, satisfacción ni pruebas en dispositivo físico; esas evidencias siguen pendientes. Para operación financiera real aún deben cerrarse tratamiento de reversaciones, retención, jurisdicción, proveedores y SLA.
 
 
 ---
@@ -735,7 +740,7 @@ Este documento no verifica volumen real, tiempos actuales, satisfacción ni segu
 
 ### 20.2 Recomendaciones
 
-Cerrar primero la política del límite gratuito y los requisitos legales; después construir el vertical de autenticación–transferencia–comprobante y ejecutar pruebas adversarias. Incorporar el expediente crediticio con segregación de funciones. Mantener una matriz de evidencias y completar docs/ENTREGA.md antes de cualquier distribución pública.
+Cerrar primero el tratamiento de reversaciones y los requisitos legales; después mantener el vertical de autenticación–transferencia–comprobante y ejecutar pruebas adversarias. Incorporar el expediente crediticio con segregación de funciones. Mantener una matriz de evidencias y completar docs/ENTREGA.md antes de cualquier distribución pública.
 
 ### 20.3 Bibliografía APA
 
@@ -780,14 +785,15 @@ Cooperativa Mixta La Esperanza. (s. f.). [COMPLETAR TÍTULO DEL DOCUMENTO INSTIT
 
 | Elemento | Responsable / evidencia | Estado |
 | --- | --- | --- |
-| Universidad, estudiantes, docente y fecha | [COMPLETAR] | [COMPLETAR] |
-| Política del límite y zona horaria | [COMPLETAR APROBACIÓN] | [COMPLETAR] |
+| Estudiantes, docente y fecha | [COMPLETAR] | [COMPLETAR] |
+| Límite HNL 10,000 por cuenta/día UTC | API README y smoke | Verificado |
+| Tratamiento de reversaciones | [COMPLETAR APROBACIÓN] | [COMPLETAR] |
 | Entrevistas o fuentes institucionales | [COMPLETAR DOCUMENTOS] | [COMPLETAR] |
 | Versiones Android/.NET y dispositivo | [COMPLETAR MATRIZ] | [COMPLETAR] |
 | Resultados de pruebas y defectos | [COMPLETAR INFORME] | [COMPLETAR] |
 | Privacidad, retención y jurisdicción | [COMPLETAR REVISIÓN] | [COMPLETAR] |
 | Repositorio y privacidad | URLs confirmadas en página 2 | Incluido |
-| API planificada y publicación | https://coopwallet-api.onrender.com [PENDIENTE] | [COMPLETAR] |
+| Entrega académica | APK v1.0.0 + GitHub Release v1.0.0 públicos; Google Play opcional por US$25 | Verificado |
 | Demo, guion y evidencias | docs/DEMO_CHECKLIST.md | [COMPLETAR] |
 | Inventario de entrega y bloqueos | docs/ENTREGA.md | Incluido |
 

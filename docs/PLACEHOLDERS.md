@@ -4,13 +4,11 @@ Este archivo consolida los campos que no deben inventarse. Un marcador se sustit
 
 ## 1. Identidad académica
 
-- `[COMPLETAR NOMBRE(S) DEL(LOS) ESTUDIANTE(S)]`
+- `[COMPLETAR NÚMERO(S) DE CUENTA]`
 - `[COMPLETAR NOMBRE DEL DOCENTE]`
-- `[COMPLETAR NOMBRE DE LA UNIVERSIDAD]`
 - `[COMPLETAR FECHA]`
-- Logotipo universitario: **no creado ni incluido**. Añadir solo si la institución lo autoriza.
 
-Datos ya conocidos: Ingeniería en Computación; PMO-0602 Programación Móvil I; Grupo 2; Proyecto 8; código 4972050-39243000.
+Datos ya conocidos: Universidad Tecnológica de Honduras (UTH); Oliver Claudio Avila Castillo; Ovidio Isai Castillo Mejía; Ingeniería en Computación; PMO-0602 Programación Móvil I; Grupo 2; Proyecto 8; código 4972050-39243000. El logotipo UTH autorizado está incorporado desde `docs/assets/universidad-uth.png`.
 
 ## 2. Contacto y responsabilidad
 
@@ -32,24 +30,27 @@ Completados:
 
 - Repositorio: https://github.com/Blaze36/CoopWallet-Grupo2
 - Privacidad: https://blaze36.github.io/CoopWallet-Grupo2/privacy.html
+- API LIVE: https://coopwallet-api.onrender.com; Swagger: https://coopwallet-api.onrender.com/swagger/index.html
+- APK: https://github.com/Blaze36/CoopWallet-Grupo2/releases/download/v1.0.0/CoopWallet-v1.0.0.apk
+- Release: https://github.com/Blaze36/CoopWallet-Grupo2/releases/tag/v1.0.0
+- Cuenta de Google Play: **no se creará** por el fee obligatorio de US$25; publicación opcional y futura, no requerida para la asignación.
 
 Pendientes:
 
-- `[VERIFICAR https://coopwallet-api.onrender.com]`
-- `[COMPLETAR ESTADO DE PUBLICACIÓN EN GOOGLE PLAY]`
-- `[COMPLETAR APROBADOR TÉCNICO, LEGAL Y DE NEGOCIO]`
+- `[COMPLETAR FECHA DEL SMOKE PÚBLICO]`
+- `[COMPLETAR FECHA DE CAPTURA DE SWAGGER]`
+- `[COMPLETAR APROBADOR TÉCNICO, LEGAL Y DE NEGOCIO PARA OPERACIÓN REAL]`
+
+La entrega académica se cumple con **APK firmado + GitHub Release público**. No se afirmará aprobación ni disponibilidad en Google Play.
 
 No crear una URL de repositorio, demo o API alternativa.
 
 ## 4. Reglas de negocio
 
-- `[COMPLETAR POLÍTICA DEL EXCESO DE Lps. 10,000]`: bloquear, cobrar u otra opción aprobada.
-- `[COMPLETAR ZONA HORARIA Y CORTE DEL DÍA COOPERATIVO]`.
 - `[COMPLETAR TRATAMIENTO DE REVERSACIONES EN EL LÍMITE]`.
 - `[COMPLETAR POLÍTICA DE ELEGIBILIDAD CREDITICIA]`.
-- `[COMPLETAR PARÁMETROS OTP: VIGENCIA, INTENTOS, REENVÍO Y BLOQUEO]`.
 
-La posición conservadora documentada es bloquear la operación que excede el remanente hasta aprobar la política. No se inventa una comisión.
+Regla verificada de la API: HNL 10,000 acumulados por cuenta origen y día UTC; el exceso se rechaza con `daily_limit_exceeded`. OTP de transferencia: cinco minutos y cinco intentos incorrectos. No se inventa una comisión.
 
 ## 5. Seguridad y configuración
 
@@ -78,10 +79,12 @@ La posición conservadora documentada es bloquear la operación que excede el re
 
 No rellenar con valores supuestos:
 
-- `[COMPLETAR EJECUTOR Y FECHA DE PRUEBAS]`.
-- `[COMPLETAR AMBIENTE, DISPOSITIVO Y VERSIÓN DEL ARTEFACTO]`.
-- `[COMPLETAR RESULTADOS UNITARIOS E INTEGRALES]`.
-- `[COMPLETAR COBERTURA]`.
+- Suite .NET verificada en `docs/evidence/api-tests.trx`: 51/51, 2026-11-28 11:28 (UTC-06:00), máquina NZXT.
+- `[COMPLETAR SO Y PARCHE .NET EXACTOS]`.
+- `[COMPLETAR FECHA Y ENTORNO DE PRUEBAS ANDROID]`.
+- `[COMPLETAR DISPOSITIVO Y EVIDENCIA DE INTERFAZ DEL APK v1.0.0]`.
+- `[COMPLETAR INFORME DEL SMOKE PÚBLICO]`.
+- Cobertura: no reportada; no inventar un porcentaje.
 - `[COMPLETAR DEFECTOS ABIERTOS Y TRATAMIENTO]`.
 - `[COMPLETAR EVIDENCIA DE RENDIMIENTO Y ACCESIBILIDAD]`.
 - `[COMPLETAR CAPTURAS O VIDEO SOLO SI SE AUTORIZAN]`.

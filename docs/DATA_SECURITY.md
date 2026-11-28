@@ -1,7 +1,7 @@
 # CoopWallet — Diseño de seguridad de datos
 
 **Estado:** borrador de control; describe medidas que deben implementarse y verificarse.  
-**Alcance:** app Android Java 17/MVVM, API ASP.NET Core 10, EF Core 10 SQLite para demo, PostgreSQL recomendado para producción, SMTP/FCM configurables, PDF, logs y respaldos.  
+**Alcance:** app Android Java 17/MVVM, API ASP.NET Core 10 LIVE en https://coopwallet-api.onrender.com, EF Core 10 SQLite para demo, PostgreSQL recomendado para producción, SMTP/FCM configurables, PDF, logs y respaldos.  
 **Responsable:** Grupo 2 — Proyecto CoopWallet (prototipo académico), Honduras.  
 **Contacto público:** oliveravila3w@gmail.com.  
 **Relacionados:** `PRIVACY.md`, `API.md`, `DEPLOYMENT.md`, `ENTREGA.md`.
@@ -76,7 +76,7 @@ No se almacenan plantillas biométricas en el servidor. Los tokens y OTP nunca d
 - SMTP es configurable; si no está disponible no se afirma entrega por correo.
 - `DemoMode` solo puede exponer códigos con activación explícita para la demostración académica; debe estar desactivado en producción y no debe usarse con datos reales.
 - No registrar el código ni el destino completo.
-- Parámetros definitivos: `[COMPLETAR VIGENCIA, INTENTOS, REENVÍO Y BLOQUEO]`.
+- OTP de transferencia verificado: cinco minutos de vigencia y cinco intentos incorrectos.
 
 ### 4.5 Biometría
 
@@ -103,7 +103,7 @@ No se almacenan plantillas biométricas en el servidor. Los tokens y OTP nunca d
 - Protección de concurrencia para saldo y acumulado diario.
 - Historial inmutable; correcciones mediante reversión o ajuste motivado.
 - Conciliación de movimientos y eventos; alertas ante diferencias.
-- Límite gratuito diario de Lps. 10,000; política de exceso `[COMPLETAR APROBACIÓN]`.
+- Límite verificado de HNL 10,000 por cuenta origen y día UTC; el exceso devuelve `daily_limit_exceeded`.
 
 ## 7. Aplicación Android
 
@@ -167,7 +167,7 @@ Prohibido: contraseñas, OTP, tokens, números completos de cuenta, documentos, 
 4. Pruebas unitarias, integrales, de autorización, concurrencia y abuso.
 5. Pruebas en dispositivos físicos y matriz de Android aprobada.
 6. Endurecimiento y configuración de producción.
-7. Evidencia firmada y aprobación de publicación.
+7. Evidencia firmada y aprobación de publicación. Verificado: API 51/51, Android 19/19, lint 0, Release 0/0; fecha .NET 2026-11-28 11:28 (UTC-06:00), máquina NZXT; ambiente Android `[COMPLETAR]`.
 
 ## 13. Vulnerabilidades y respuesta
 
@@ -180,7 +180,15 @@ Prohibido: contraseñas, OTP, tokens, números completos de cuenta, documentos, 
 
 No se debe prometer recompensa, confidencialidad o plazo de respuesta hasta aprobar la política. SMTP y FCM son configurables y deben declararse en el inventario de proveedores antes de publicar.
 
-## 14. Evidencia mínima de cierre
+## 14. Evidencia pública verificada
+
+- `GET /api/cuentas` sin token: HTTP 401.
+- `GET /api/admin/socios` con token válido de Socio: HTTP 403.
+- OpenAPI público: 39 paths con alias de negocio requeridos.
+- Captura real: `docs/evidence/swagger-public.png`; URL https://coopwallet-api.onrender.com/swagger/index.html; fecha `[COMPLETAR FECHA DE CAPTURA]`.
+- Suite .NET: `docs/evidence/api-tests.trx`, 51/51, 2026-11-28 11:28 (UTC-06:00), máquina NZXT.
+
+## 15. Evidencia mínima de cierre
 
 | Control | Evidencia requerida | Estado |
 |---|---|---|

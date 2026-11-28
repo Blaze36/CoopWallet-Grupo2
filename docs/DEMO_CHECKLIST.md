@@ -6,9 +6,14 @@
 
 ## 1. Preparación
 
-- [ ] APK de demostración y API de pruebas disponibles. API planificada: https://coopwallet-api.onrender.com `[PENDIENTE DE VERIFICACIÓN]`.
-- [ ] Versión del artefacto: `[COMPLETAR]`.
-- [ ] Ambiente: `[COMPLETAR]`.
+- [x] APK v1.0.0 firmado v2/v3 y alineado a 16 KB: https://github.com/Blaze36/CoopWallet-Grupo2/releases/download/v1.0.0/CoopWallet-v1.0.0.apk.
+- [x] GitHub Release v1.0.0: https://github.com/Blaze36/CoopWallet-Grupo2/releases/tag/v1.0.0.
+- [x] API LIVE: https://coopwallet-api.onrender.com; Swagger: https://coopwallet-api.onrender.com/swagger/index.html.
+- [x] Smoke público aprobado; API 51/51; Android 19/19; lint 0; Release 0/0.
+- [x] OpenAPI con 39 paths; `/api/cuentas` sin token devuelve 401; `/api/admin/socios` con Socio devuelve 403.
+- [ ] No se creará cuenta de Google Play por el fee obligatorio de US$25; Play es opcional/futura y no es requisito de la asignación.
+- [x] Versión del artefacto: v1.0.0.
+- [ ] Ambiente Android y dispositivo: `[COMPLETAR]`.
 - [ ] Dispositivo: `[COMPLETAR MODELO Y VERSIÓN ANDROID]`.
 - [ ] Usuario Socio de prueba: `[COMPLETAR ALIAS NO REAL]`.
 - [ ] Usuario OficialCreditos de prueba: `[COMPLETAR ALIAS NO REAL]`.
@@ -63,7 +68,7 @@
 - [ ] Se muestra remanente y confirmación.
 - [ ] Misma `Idempotency-Key` y mismo cuerpo no duplican.
 - [ ] Misma clave y cuerpo distinto devuelve conflicto.
-- [ ] Exceder remanente devuelve `DAILY_FREE_LIMIT` en la política conservadora.
+- [ ] Exceder HNL 10,000 por cuenta/día UTC devuelve `daily_limit_exceeded`.
 - [ ] Saldo y movimientos cuadran.
 - [ ] El comprobante pertenece a la operación completada.
 
@@ -89,13 +94,14 @@
 
 | Caso | Fecha | Ejecutor | Resultado | Ruta de evidencia |
 |---|---|---|---|---|
-| Login/OTP | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` |
-| Refresh y biometría | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` |
-| Transferencia/idempotencia | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` |
-| Límite y concurrencia | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` |
-| Préstamos | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` |
-| Roles/auditoría | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` |
-| PDF | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` |
+| Suite .NET | 2026-11-28 11:28 UTC-06:00 | Grupo 2 | 51/51 | `docs/evidence/api-tests.trx` |
+| Smoke API público | `[COMPLETAR FECHA DEL SMOKE]` | Grupo 2 | Aprobado | `[COMPLETAR INFORME SMOKE]` |
+| Swagger real | `[COMPLETAR FECHA DE CAPTURA]` | Grupo 2 | 39 paths; alias visibles | `docs/evidence/swagger-public.png` |
+| Autorización HTTP | `[COMPLETAR FECHA]` | Grupo 2 | 401 sin token; 403 Socio→admin | `[COMPLETAR LOG O CAPTURA]` |
+| Transferencia/idempotencia API | `[COMPLETAR FECHA DEL SMOKE]` | Grupo 2 | Aprobada en smoke | `[COMPLETAR INFORME SMOKE]` |
+| PDF / préstamos / admin API | `[COMPLETAR FECHA DEL SMOKE]` | Grupo 2 | Aprobados en smoke | `[COMPLETAR INFORME SMOKE]` |
+| Refresh/logout API | `[COMPLETAR FECHA DEL SMOKE]` | Grupo 2 | Aprobados en smoke | `[COMPLETAR INFORME SMOKE]` |
+| Biometría y UI en dispositivo | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` |
 
 No rellenar “aprobado” sin una ejecución registrada. Una captura no sustituye una prueba reproducible.
 
@@ -111,7 +117,7 @@ No rellenar “aprobado” sin una ejecución registrada. Una captura no sustitu
 
 ## 6. Bloqueos
 
-La demostración no debe presentarse como producto publicado si falta alguno de estos elementos: APK/API verificada, datos sintéticos, SMTP o DemoMode explícito, pruebas de autorización, evidencia de idempotencia, política del límite, aprobación de privacidad o un presentador que distinga diseño de resultados. SQLite en el sistema de archivos gratuito de Render puede reiniciarse al quedar inactivo; no se debe usar como persistencia durable de datos reales.
+La API, Swagger, APK y Release ya son públicos y el smoke aprobó. La demostración no debe presentar biometría, rendimiento ni usabilidad como verificados sin evidencia en emulador/dispositivo. No se afirmará disponibilidad ni aprobación en Google Play: la entrega académica usa APK firmado y GitHub Release, y Play queda opcional por US$25. Para operación real siguen pendientes política del límite, privacidad, SMTP/FCM y endurecimiento productivo. SQLite en Render es efímero y no debe contener datos financieros reales.
 
 ## 7. Firma de verificación
 

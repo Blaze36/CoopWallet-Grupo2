@@ -8,14 +8,14 @@
 
 | Tiempo | Pantalla / acción | Narración | Evidencia esperada |
 |---:|---|---|---|
-| 0:00–0:20 | Portada y diagrama de arquitectura | “CoopWallet es un canal Android para 3,500 miembros de la Cooperativa Mixta La Esperanza. Hoy mostramos un recorrido de diseño con datos sintéticos; los resultados de implementación se completarán con evidencia propia.” | Alcance y estado honestos |
+| 0:00–0:20 | Portada y diagrama de arquitectura | “CoopWallet es un canal Android para 3,500 miembros de la Cooperativa Mixta La Esperanza. Hoy mostramos un recorrido con datos sintéticos; la API y el smoke están verificados, y la evidencia en dispositivo se completará aparte.” | Alcance y estado honestos |
 | 0:20–0:50 | Login → OTP → biometría | “El Socio inicia con credenciales y un código de un solo uso. La sesión de acceso dura 15 minutos y el refresh rota. La biometría desbloquea credenciales locales; la plantilla no viaja al servidor.” | Reto OTP, acceso y método alternativo |
 | 0:50–1:15 | Panel y aportaciones | “El panel muestra saldo en lempiras y acciones principales. El Socio consulta únicamente sus cuentas y aportaciones.” | Propiedad y moneda visibles |
 | 1:15–2:05 | Transferencia dentro del límite | “Seleccionamos una cuenta de prueba, escribimos un monto dentro del acumulado gratuito y confirmamos. La API valida saldo, propiedad y límite. La misma clave idempotente impide que un doble toque genere otra transferencia.” | Comisión Lps. 0.00 y una sola operación |
-| 2:05–2:45 | Exceso del remanente | “Si la operación excede el remanente diario, el sistema explica el rechazo. No inventamos una comisión: la política de exceso sigue pendiente de aprobación.” | `DAILY_FREE_LIMIT`; sin débito |
+| 2:05–2:45 | Exceso del remanente | “La API limita HNL 10,000 por cuenta y día UTC; si se excede, devuelve daily_limit_exceeded y no debita.” | `daily_limit_exceeded`; sin débito |
 | 2:45–3:25 | Simulación personal y consumo | “El préstamo personal admite hasta 18% anual y 36 meses; el de consumo, 15% y 24 meses. La simulación muestra cuota y total, pero no constituye aprobación.” | Tasa/plazo y fórmula |
 | 3:25–4:05 | OficialCreditos + PDF | “El OficialCreditos abre una solicitud asignada y registra una decisión motivada. El Socio descarga un comprobante generado por el servidor; solo el propietario puede obtenerlo.” | Rol, auditoría y PDF |
-| 4:05–4:30 | Cierre | “La propuesta combina MVVM, Clean Architecture, PostgreSQL portable mediante EF Core y controles de seguridad. Antes de publicar cerramos política, privacidad, pruebas y evidencias.” | Pendientes y ENTREGA.md |
+| 4:05–4:30 | Cierre | “La API y Swagger están LIVE; el smoke pasó y el APK v1.0.0 está en GitHub Releases. Play es opcional por US$25. La evidencia en dispositivo queda pendiente.” | URL pública y ENTREGA.md |
 
 ## Guion narrativo continuo
 
@@ -41,7 +41,7 @@
 “El OficialCreditos revisa una solicitud asignada y registra aprobar o rechazar con un motivo. Después, el Socio descarga el comprobante PDF generado por el servidor. El documento no incluye credenciales, tokens, OTP ni biometría, y el acceso se autoriza por propiedad.”
 
 **4:05–4:30 — Cierre.**  
-“La solución se organiza con Java 17 y MVVM en Android y Clean Architecture en ASP.NET Core 10. EF Core 10 usa SQLite para la demostración; PostgreSQL se recomienda para producción. El cierre responsable incluye pruebas de concurrencia, seguridad, privacidad y las evidencias pendientes del paquete. Gracias.”
+“La API está LIVE, Swagger expone 39 paths y el smoke público aprobó los flujos principales, incluidos 401 sin token y 403 para Socio en administración. El APK v1.0.0 firmado y el GitHub Release ya son públicos. Google Play queda opcional por el fee de US$25; no afirmamos aprobación. La evidencia en dispositivo sigue pendiente. Gracias.”
 
 ## Notas de presentación
 
@@ -57,5 +57,8 @@
 - Maquetas: `docs/assets/mockup-*.svg` y `.png`.
 - Diagramas: `docs/assets/architecture.svg`, `auth-flow.svg`, `er-diagram.svg`, `mvvm.svg`, `gantt.svg`.
 - Repositorio: https://github.com/Blaze36/CoopWallet-Grupo2.
-- API planificada: https://coopwallet-api.onrender.com `[PENDIENTE DE VERIFICACIÓN]`.
+- API LIVE: https://coopwallet-api.onrender.com; Swagger: https://coopwallet-api.onrender.com/swagger/index.html.
+- APK: https://github.com/Blaze36/CoopWallet-Grupo2/releases/download/v1.0.0/CoopWallet-v1.0.0.apk.
+- Release: https://github.com/Blaze36/CoopWallet-Grupo2/releases/tag/v1.0.0. Google Play opcional/futuro por US$25; no se creará cuenta.
+- Evidencia real: `docs/evidence/swagger-public.png` (fecha `[COMPLETAR FECHA DE CAPTURA]`) y `docs/evidence/api-tests.trx`.
 - Verificación: `docs/DEMO_CHECKLIST.md`.

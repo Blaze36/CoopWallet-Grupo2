@@ -1,15 +1,15 @@
 # CoopWallet — Guion de presentación
 
 **Duración estimada:** 12–15 minutos.  
-**Palabras del guion integrado:** 1653.  
+**Palabras del guion integrado:** 1729.  
 **Diapositivas:** 15, formato 16:9.  
 **Nota:** las notas también están incrustadas en el PPTX.
 
-> Completar nombres, docente, fecha y evidencias. No afirmar resultados ni publicación no verificados.
+> Completar cuentas, docente, fecha y evidencias. No afirmar resultados ni aprobación de Google Play.
 
 ## 01. Portada · 0:45
 
-Buenos días. Mi nombre es [COMPLETAR NOMBRE] y presento CoopWallet, Proyecto 8 del Grupo 2. Es una billetera Android para 3,500 miembros de la Cooperativa Mixta La Esperanza. La propuesta usa Java 17 y MVVM en el móvil, ASP.NET Core 10 con Clean Architecture en la API y EF Core 10 para persistencia. El responsable del prototipo es Grupo 2 — Proyecto CoopWallet, Honduras. Distinguiré requerimientos, diseño y evidencias pendientes. Las maquetas no son capturas y no presentaremos pruebas no ejecutadas. La idea central es que una billetera debe proteger la propiedad de los datos, aplicar reglas consistentes y dejar trazabilidad.
+Buenos días. Somos Oliver Claudio Avila Castillo y Ovidio Isai Castillo Mejía, y presentamos CoopWallet, Proyecto 8 del Grupo 2. Es una billetera Android para 3,500 miembros de la Cooperativa Mixta La Esperanza. La propuesta usa Java 17 y MVVM en el móvil, ASP.NET Core 10 con Clean Architecture en la API y EF Core 10 para persistencia. El responsable del prototipo es Grupo 2 — Proyecto CoopWallet, Honduras. Distinguiré requerimientos, diseño y evidencias pendientes. Las maquetas no son capturas y no presentaremos pruebas no ejecutadas. La idea central es que una billetera debe proteger la propiedad de los datos, aplicar reglas consistentes y dejar trazabilidad.
 
 ## 02. El reto · 1:00
 
@@ -21,7 +21,7 @@ La autorización usa tres roles. El Socio opera solo sus recursos. El OficialCre
 
 ## 04. Alcance y reglas · 0:55
 
-El alcance prioriza acceso, cuentas, transferencia y comprobante; después incorpora crédito y administración. Las reglas conocidas son: acumulado diario gratuito de hasta 10,000 lempiras; préstamo personal al 18% anual y 36 meses máximo; consumo al 15% y 24 meses; access token de 15 minutos. No reemplazamos la contabilidad general, no emitimos tarjetas ni aprobamos crédito automáticamente. Tampoco enviamos biometría al servidor. La frase límite diario gratuito requiere precisar el tratamiento del exceso. No inventaremos una comisión: el MVP bloqueará la operación que supere el remanente hasta que la cooperativa apruebe la política. Este punto bloquea la publicación.
+El alcance prioriza acceso, cuentas, transferencia y comprobante; después incorpora crédito y administración. Las reglas conocidas son: acumulado diario gratuito de hasta 10,000 lempiras; préstamo personal al 18% anual y 36 meses máximo; consumo al 15% y 24 meses; access token de 15 minutos. No reemplazamos la contabilidad general, no emitimos tarjetas ni aprobamos crédito automáticamente. Tampoco enviamos biometría al servidor. La API verifica un límite de HNL 10,000 por cuenta origen y día UTC, tanto al crear el OTP como al confirmar. El exceso se rechaza con daily_limit_exceeded; no se inventa una comisión. El tratamiento de reversaciones sigue pendiente.
 
 ## 05. Arquitectura · 1:10
 
@@ -37,11 +37,11 @@ El modelo separa identidad y membresía de operaciones y evidencia. Usuario y Mi
 
 ## 08. Autenticación · 1:15
 
-La autenticación se construye por capas. El Socio presenta credenciales y la API crea un reto OTP con propósito, caducidad e intentos. SMTP es configurable; sin él, DemoMode puede exponer códigos solo con activación explícita para la demostración. DemoMode nunca se habilita en producción y los códigos no se registran. Tras verificar, el servidor emite un JWT de 15 minutos y un refresh opaco. El refresh se rota; si se reutiliza uno antiguo, se revoca toda la familia. Android serializa la renovación. La biometría desbloquea credenciales locales con BiometricPrompt y Keystore, no viaja al servidor ni reemplaza automáticamente el OTP. Debe existir PIN o contraseña alternativa. Los parámetros finales requieren aprobación y pruebas. El logout, el cambio de contraseña y la desactivación deben revocar sesiones según una matriz aprobada. Un error de renovación se recupera una sola vez; si falla, se limpia la sesión sin bucles de reintentos.
+La autenticación se construye por capas. El Socio presenta credenciales y la API crea un reto OTP con propósito, caducidad e intentos. SMTP es configurable; sin él, DemoMode puede exponer códigos solo con activación explícita para la demostración. DemoMode nunca se habilita en producción y los códigos no se registran. Tras verificar, el servidor emite un JWT de 15 minutos y un refresh opaco. El refresh se rota; si se reutiliza uno antiguo, se revoca toda la familia. Android serializa la renovación. La biometría desbloquea credenciales locales con BiometricPrompt y Keystore, no viaja al servidor ni reemplaza automáticamente el OTP. Debe existir PIN o contraseña alternativa. El OTP de transferencia dura cinco minutos y permite cinco intentos incorrectos. El logout, el cambio de contraseña y la desactivación revocan sesiones según la política implementada. Un error de renovación se recupera una sola vez; si falla, se limpia la sesión sin bucles de reintentos.
 
 ## 09. Transferencias · 1:15
 
-La pantalla es una maqueta conceptual. Antes de confirmar muestra monto, destino y remanente. El cliente conserva una Idempotency-Key al reintentar la misma intención. La API devuelve el resultado original si la solicitud coincide y conflicto si cambió. Saldo, propiedad, día cooperativo y límite se validan en una transacción protegida contra concurrencia. Débito, crédito, registro y auditoría se confirman juntos; no queda un débito parcial. Después se muestra el estado y se permite un PDF autorizado. El límite de 10,000 lempiras es acumulado diario. Hasta aprobar el exceso, se bloquea y se explica. Las pruebas clave son doble envío y dos solicitudes compitiendo por el remanente.
+La pantalla es una maqueta conceptual. Antes de confirmar muestra monto, destino y remanente. El cliente conserva una Idempotency-Key al reintentar la misma intención. La API devuelve el resultado original si la solicitud coincide y conflicto si cambió. Saldo, propiedad, día UTC y límite se validan con tokens de concurrencia y una transacción. Débito, crédito, movimientos e idempotencia se confirman juntos. El límite es HNL 10,000 por cuenta y día UTC; el exceso devuelve daily_limit_exceeded. Después se muestra el estado y el PDF. Las pruebas clave son doble envío y concurrencia, y el smoke público aprobó OTP e idempotencia.
 
 ## 10. Préstamos · 1:05
 
@@ -49,11 +49,11 @@ Préstamos separa simulación de aprobación. Personal admite 18% anual y 36 mes
 
 ## 11. API · 1:00
 
-La API usa /api/v1, Bearer JWT, clave idempotente y correlación. La dirección planificada es https://coopwallet-api.onrender.com, pendiente de verificación. Cubre login, cuentas, transferencias, préstamos, decisiones, PDF y auditoría. Los errores tienen código estable, mensaje y correlación; no revelan si una cuenta pertenece a otra persona. 401 indica sesión, 403 permiso, 409 estado o conflicto y 422 una regla de negocio. La app debe mostrar mensajes claros. API.md incluye ejemplos sin datos reales y pruebas para SQLite demo; PostgreSQL se probará cuando se integre para producción.
+La API está LIVE en https://coopwallet-api.onrender.com y su Swagger en /swagger/index.html. Usa rutas /api, Bearer JWT, OTP e Idempotency-Key. Conserva rutas originales en español y alias móviles para registro, cuentas, movimientos, transferencias, préstamos, administración y notificaciones. El smoke público aprobó autenticación, cuentas, movimientos, OTP e idempotencia, PDF, préstamos, notificaciones, admin, refresh y logout. OpenAPI expone 39 paths con los alias requeridos; los nombres de plantilla pueden usar loanId o memberId. Los errores tienen código, mensaje y traceId. La captura real del Swagger es evidencia directa; su fecha de captura queda [COMPLETAR FECHA DE CAPTURA]. SQLite se usa en la demo; PostgreSQL sigue recomendado para producción.
 
 ## 12. Seguridad y privacidad · 1:05
 
-El modelo de amenazas analiza suplantación, reuso de tokens, acceso a objetos ajenos, manipulación, duplicados y fugas. Cada amenaza tiene control y evidencia. Para IDOR se intenta acceder a un recurso ajeno y debe rechazarse sin datos. Para concurrencia, dos transferencias compiten por el remanente. Para refresh replay, se reutiliza un token rotado y se revoca la familia. Los logs no contienen contraseñas, OTP, tokens, documentos ni cuentas completas. La privacidad usa minimización, retención y derechos. Faltan jurisdicción, proveedores, región y aprobación legal. El responsable es Grupo 2 — Proyecto CoopWallet, Honduras; el contacto es oliveravila3w@gmail.com. Enumerar controles no demuestra seguridad: faltan pruebas y configuración verificada. SMTP y FCM deben declararse como proveedores solo si se habilitan. La política publicada debe coincidir con el inventario real de datos, permisos, región y retenciones; el contacto de soporte no sustituye la revisión legal.
+El modelo de amenazas analiza suplantación, reuso de tokens, acceso a objetos ajenos, manipulación, duplicados y fugas. Cada amenaza tiene control y evidencia. Para IDOR se intenta acceder a un recurso ajeno y debe rechazarse sin datos. Para concurrencia, dos transferencias compiten por el remanente. Para refresh replay, se reutiliza un token rotado y se revoca la familia. Los logs no contienen contraseñas, OTP, tokens, documentos ni cuentas completas. La privacidad usa minimización, retención y derechos. Faltan jurisdicción, proveedores, región y aprobación legal. El responsable es Grupo 2 — Proyecto CoopWallet, Honduras; el contacto es oliveravila3w@gmail.com. Enumerar controles no demuestra seguridad productiva: la API tiene pruebas y verificaciones públicas, pero faltan evidencia en dispositivo y endurecimiento operativo. SMTP y FCM deben declararse como proveedores solo si se habilitan. La política publicada debe coincidir con el inventario real de datos, permisos, región y retenciones; el contacto de soporte no sustituye la revisión legal.
 
 ## 13. UI/UX · 0:55
 
@@ -61,19 +61,21 @@ Estas maquetas no son capturas. Inicio combina credenciales, OTP y biometría lo
 
 ## 14. Calidad y cronograma · 1:00
 
-Las pruebas unitarias cubren montos, límite, plazos 36/37 y 24/25, refresh, OTP y redondeo. Las integrales comprueban recursos ajenos, idempotencia, concurrencia y PDF. El cronograma es relativo y no afirma fechas ni tareas terminadas. La demo dura tres a cinco minutos con datos sintéticos y registra ejecutor, ambiente, dispositivo y evidencia. Cobertura y defectos quedan [COMPLETAR]. SQLite sirve para la demo; PostgreSQL se recomienda para producción. El sistema de archivos gratuito de Render puede reiniciarse al quedar inactivo, así que no debe almacenar datos reales. Una captura no sustituye una prueba. Cada resultado debe conservar versión, ambiente, dispositivo, ejecutor, fecha y defectos abiertos. Tampoco se debe publicar con vulnerabilidades críticas o altas sin tratamiento y aprobación documentada.
+Las suites Release verificadas dieron 51 de 51 en API y 19 de 19 en Android; lint tuvo cero errores y el build Release, cero advertencias y errores. El smoke público aprobó autenticación, cuentas, movimientos, OTP e idempotencia, PDF, préstamos, notificaciones, administración, refresh y logout. Además, GET /api/cuentas sin token devolvió 401; GET /api/admin/socios con token de Socio devolvió 403; OpenAPI expone 39 paths con los alias requeridos. El APK v1.0.0 está firmado con v2 y v3, alineado a 16 KB y publicado en GitHub Releases. La suite .NET consta el 2026-11-28 a las 11:28 (UTC-06:00) en la máquina NZXT; SO/parche exactos y ambiente Android quedan [COMPLETAR]. No se reporta cobertura ni resultados en emulador o dispositivo físico; una captura no sustituye una prueba.
 
 ## 15. Conclusiones · 1:00
 
-La propuesta tiene una base técnica coherente. MVVM y Clean Architecture separan interfaz, reglas y persistencia. JWT corto, refresh rotativo, OTP y biometría local se complementan. Idempotencia y transacciones evitan duplicados y saldos inconsistentes. Roles, propiedad y auditoría deben probarse por recurso. Las maquetas explican diseño, no resultados. Antes de publicar faltan política del exceso, privacidad y jurisdicción, matriz de dispositivos, pruebas de seguridad, verificación de la API y aprobación de Google Play. Repositorio y privacidad ya tienen URL confirmadas. El responsable es Grupo 2 — Proyecto CoopWallet, Honduras; soporte: oliveravila3w@gmail.com. El paquete incluye informe de 24 páginas y documentación técnica. Los datos de estudiantes, universidad y docente siguen como [COMPLETAR] y deben cerrarse antes de la entrega académica. Muchas gracias.
+La propuesta tiene una base técnica coherente. MVVM y Clean Architecture separan interfaz, reglas y persistencia. JWT corto, refresh rotativo, OTP y biometría local se complementan. Idempotencia y transacciones evitan duplicados y saldos inconsistentes. Roles, propiedad y auditoría deben probarse por recurso. Las maquetas explican diseño, no resultados. La API está LIVE y el smoke público pasó. El APK v1.0.0 firmado y el GitHub Release ya están públicos: https://github.com/Blaze36/CoopWallet-Grupo2/releases/tag/v1.0.0. No se creará una cuenta de Google Play por el fee de US$25; Play es opcional y futuro, sin afirmar aprobación. Para operación real faltan tratamiento de reversaciones, privacidad y jurisdicción, matriz de dispositivos, evidencias en dispositivo y endurecimiento productivo. El responsable es Grupo 2 — Proyecto CoopWallet, Honduras; soporte: oliveravila3w@gmail.com. Cuentas, docente y fecha siguen como [COMPLETAR]. Muchas gracias.
 
 ## Preparación
 
 - Revisar docs/DEMO_CHECKLIST.md.
 - Usar datos sintéticos.
-- Completar [COMPLETAR NOMBRE(S)], [COMPLETAR DOCENTE] y [COMPLETAR FECHA].
+- Completar [COMPLETAR NÚMERO(S) DE CUENTA], [COMPLETAR DOCENTE] y [COMPLETAR FECHA].
 - Responsable: Grupo 2 — Proyecto CoopWallet (prototipo académico), Honduras.
 - Soporte y privacidad: oliveravila3w@gmail.com.
 - Repositorio: https://github.com/Blaze36/CoopWallet-Grupo2.
-- API planificada: https://coopwallet-api.onrender.com [PENDIENTE DE VERIFICACIÓN].
+- API LIVE: https://coopwallet-api.onrender.com; Swagger: https://coopwallet-api.onrender.com/swagger/index.html.
+- Release v1.0.0: https://github.com/Blaze36/CoopWallet-Grupo2/releases/tag/v1.0.0.
+- APK: https://github.com/Blaze36/CoopWallet-Grupo2/releases/download/v1.0.0/CoopWallet-v1.0.0.apk. Google Play opcional/futuro por fee de US$25; no se creará cuenta.
 - No mostrar secretos, tokens, OTP, números completos de cuenta ni datos reales.

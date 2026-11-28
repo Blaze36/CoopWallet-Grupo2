@@ -1,9 +1,11 @@
 # CoopWallet — Guía de despliegue y operación
 
 **Estado:** borrador operativo. Repositorio confirmado: https://github.com/Blaze36/CoopWallet-Grupo2.  
-**API planificada:** https://coopwallet-api.onrender.com `[PENDIENTE DE VERIFICACIÓN]`.  
+**API LIVE:** https://coopwallet-api.onrender.com  
+**Swagger LIVE:** https://coopwallet-api.onrender.com/swagger/index.html  
+**Release v1.0.0:** https://github.com/Blaze36/CoopWallet-Grupo2/releases/tag/v1.0.0  
 **Responsable:** Grupo 2 — Proyecto CoopWallet (prototipo académico), Honduras. Contacto: oliveravila3w@gmail.com.  
-**Objetivo:** definir una secuencia reproducible y reversible sin afirmar que la API o Google Play ya estén publicadas.
+**Objetivo:** definir una secuencia reproducible y reversible. La entrega académica usará APK firmado y GitHub Release público; no se creará cuenta de Google Play por el fee obligatorio de US$25. Play es opcional y futura, y no se afirma aprobación.
 
 ## 1. Ambientes
 
@@ -113,22 +115,27 @@ Infraestructura/plataforma: `[COMPLETAR CONTENEDOR, ORQUESTADOR O SERVIDOR]`. No
 - Verificar que el APK/AAB no contenga secretos, URLs privadas ni datos de prueba.
 - Probar instalación, actualización, login, OTP, biometría, transferencia, préstamo y PDF en dispositivos físicos.
 - Revisar política de datos de la tienda y permisos declarados. FCM se incluye solo si existe `google-services.json` y configuración aprobada.
-- Canal de distribución y aprobación: `[COMPLETAR]`.
+- Canal de distribución académico público: APK v1.0.0 https://github.com/Blaze36/CoopWallet-Grupo2/releases/download/v1.0.0/CoopWallet-v1.0.0.apk y Release https://github.com/Blaze36/CoopWallet-Grupo2/releases/tag/v1.0.0.
+- No se creará una cuenta de Google Play por el fee obligatorio de US$25. Play es opcional y futura; no es requisito de la asignación y no se afirma aprobación.
 
-## 8. Prueba de humo
+## 8. Prueba de humo y verificación ejecutada
+
+Resultado público verificado: aprobaron autenticación, cuentas, movimientos, transferencia OTP + idempotencia, PDF, préstamos, notificaciones, administración, refresh y logout. `GET /api/cuentas` sin token devolvió 401; `GET /api/admin/socios` con Socio devolvió 403; OpenAPI expone 39 paths con los alias requeridos. `dotnet test` Release: 51/51; Android: 19/19; lint: 0 errores; Release: 0 advertencias/errores. Suite .NET fechada 2026-11-28 11:28 (UTC-06:00), máquina NZXT; SO/parche exactos y ambiente Android: `[COMPLETAR ENTORNO]`.
+
+Pasos de reproducción:
 
 1. Login con datos sintéticos y OTP.
 2. Refresh antes y después de 15 minutos; reuso de token.
 3. Consulta de cuentas/aportaciones propias.
 4. Transferencia dentro del límite con `Idempotency-Key`.
 5. Segundo POST con la misma clave; verificar una sola operación.
-6. Transferencia que excede remanente; verificar rechazo conservador.
+6. Transferencia que excede HNL 10,000 por cuenta/día UTC; verificar `daily_limit_exceeded`.
 7. Simulación personal 18%/36 y consumo 15%/24.
 8. Decisión crediticia por OficialCreditos asignado.
 9. Descarga de PDF propio y denegación de PDF ajeno.
 10. Logs y auditoría sin secretos.
 
-Evidencia: `[COMPLETAR RUTA Y FECHA]`.
+Evidencia .NET: `docs/evidence/api-tests.trx`. Captura real de Swagger: `docs/evidence/swagger-public.png`; URL https://coopwallet-api.onrender.com/swagger/index.html; fecha de captura `[COMPLETAR FECHA DE CAPTURA]`. Fecha del smoke `[COMPLETAR FECHA DEL SMOKE]`.
 
 ## 9. Observabilidad
 
@@ -163,7 +170,7 @@ Una restauración debe validar integridad, permisos, tokens, conciliación y con
 
 ## 12. Lista go-live
 
-- [ ] API planificada https://coopwallet-api.onrender.com verificada y health checks revisados.
+- [x] API LIVE https://coopwallet-api.onrender.com y Swagger verificados; smoke público aprobado.
 - [ ] `DemoMode` desactivado; SMTP/FCM declarados según configuración real.
 - [ ] Política del límite y día cooperativo aprobados.
 - [ ] Privacidad, jurisdicción, retenciones y proveedores revisados.
@@ -175,6 +182,8 @@ Una restauración debe validar integridad, permisos, tokens, conciliación y con
 - [ ] Demo y documentación académica completas.
 - [ ] Aprobación técnica, legal y de negocio: `[COMPLETAR]`.
 
-## 13. Bloqueos de publicación
+## 13. Estado de publicación y bloqueos operativos
 
-No publicar mientras la API planificada no esté verificada, `DemoMode` pueda activarse en producción, falten `[COMPLETAR POLÍTICA]`, `[COMPLETAR PROVEEDOR]`, `[COMPLETAR JURISDICCIÓN]` o evidencia crítica. Repositorio y privacidad ya tienen URL confirmadas; la publicación en Google Play sigue pendiente. El inventario final está en `ENTREGA.md`.
+La entrega académica cuenta con un APK v1.0.0 firmado y un GitHub Release público. No se creará una cuenta de Google Play por el fee obligatorio de US$25; Play es opcional y futura, no requerida, y no se afirma aprobación. La API y Swagger están LIVE.
+
+Para una operación financiera real, no publicar mientras `DemoMode` pueda activarse en producción, falten `[COMPLETAR POLÍTICA]`, `[COMPLETAR PROVEEDOR]`, `[COMPLETAR JURISDICCIÓN]` o evidencia crítica. Repositorio y privacidad ya tienen URL confirmadas. El inventario final está en `ENTREGA.md`.
