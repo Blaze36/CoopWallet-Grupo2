@@ -13,7 +13,8 @@
 - **Versión:** `1.0.0` (`versionCode: 1`)
 - **Correo de soporte:** [COMPLETAR CORREO REAL]
 - **Sitio web:** [COMPLETAR URL]
-- **Política de privacidad pública:** [COMPLETAR URL HTTPS]
+- **Política de privacidad pública:** https://blaze36.github.io/CoopWallet-Grupo2/privacy.html
+- **Sitio del proyecto:** https://blaze36.github.io/CoopWallet-Grupo2/
 
 ## Descripción breve (máximo 80 caracteres)
 
