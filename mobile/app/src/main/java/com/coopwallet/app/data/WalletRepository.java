@@ -114,7 +114,8 @@ public class WalletRepository {
 
     public void requestOtp(String originId, String destinationId, double amount,
                            RepoCallback<OtpResult> callback, RepoErrorCallback errorCallback) {
-        execute(api.requestOtp(new OtpRequest(originId, destinationId, amount)), ApiMapper::otpResult,
+        // Preserve optional DemoMode demoOtp together with the pending transferId.
+        execute(api.requestOtp(new OtpRequest(originId, destinationId, amount)), body -> ApiMapper.otpResult(body),
                 callback, errorCallback);
     }
 

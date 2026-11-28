@@ -331,8 +331,10 @@ public final class ApiMapper {
 
     public static OtpResult otpResult(JsonObject root) {
         JsonElement transferId = findDeep(root, "transferId", "transferenciaId");
+        JsonElement demoOtp = findDeep(root, "demoOtp");
         String id = transferId != null && transferId.isJsonPrimitive() ? transferId.getAsString() : "";
-        return new OtpResult(otpMessage(root), id);
+        String demonstrationCode = demoOtp != null && demoOtp.isJsonPrimitive() ? demoOtp.getAsString() : "";
+        return new OtpResult(otpMessage(root), id, demonstrationCode);
     }
 
     public static Movement transfer(JsonObject root) {

@@ -56,10 +56,17 @@ public class ApiMapperTest {
         assertEquals("HNL", accounts.get(0).moneda);
     }
 
-    @Test public void otpResultRetainsTransferId() {
-        OtpResult result = ApiMapper.otpResult(json("{\"data\":{\"message\":\"OTP enviado\",\"transferId\":\"tr-123\"}}"));
+    @Test public void otpResultRetainsTransferIdAndDemoOtp() {
+        OtpResult result = ApiMapper.otpResult(json("{\"data\":{\"message\":\"OTP enviado\",\"transferId\":\"tr-123\",\"demoOtp\":\"654321\"}}"));
         assertEquals("OTP enviado", result.message);
         assertEquals("tr-123", result.transferId);
+        assertEquals("654321", result.demoOtp);
+    }
+
+    @Test public void otpResultLeavesDemoOtpEmptyForNormalResponses() {
+        OtpResult result = ApiMapper.otpResult(json("{\"message\":\"OTP enviado\"}"));
+        assertEquals("", result.demoOtp);
+        assertEquals("OTP enviado", result.message);
     }
 
     private JsonObject json(String value) { return ApiMapper.parseObject(value); }

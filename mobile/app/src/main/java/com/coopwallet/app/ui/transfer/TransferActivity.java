@@ -13,6 +13,7 @@ import com.coopwallet.app.R;
 import com.coopwallet.app.data.model.Account;
 import com.coopwallet.app.data.model.Member;
 import com.coopwallet.app.data.model.Movement;
+import com.coopwallet.app.data.model.OtpResult;
 import com.coopwallet.app.data.model.TransferDraft;
 import com.coopwallet.app.databinding.ActivityTransferBinding;
 import com.coopwallet.app.databinding.DialogConfirmBinding;
@@ -141,7 +142,7 @@ public class TransferActivity extends BaseActivity {
             if (state.status == UiState.Status.SUCCESS && viewModel.getDraft() != null) {
                 binding.errorText.setVisibility(View.GONE);
                 showOtpStep(viewModel.getDraft());
-                binding.otpMessage.setText(state.data.message);
+                displayOtpResult(state.data);
                 binding.otp.requestFocus();
             }
         });
@@ -152,6 +153,16 @@ public class TransferActivity extends BaseActivity {
             if (state.status == UiState.Status.ERROR) error(state.error + " Puedes reintentar con el mismo OTP sin duplicar la transferencia.");
             if (state.status == UiState.Status.SUCCESS) completed(state.data);
         });
+    }
+
+    private void displayOtpResult(OtpResult result) {
+        boolean demonstration = result.demoOtp != null && !result.demoOtp.trim().isEmpty();
+        binding.otpMessage.setText(demonstration
+                ? "Código de demostración: " + result.demoOtp.trim() : result.message);
+        binding.otpMessage.setTextColor(getColor(demonstration ? R.color.brand_primary : R.color.brand_muted));
+        binding.otpMessage.setTypeface(android.graphics.Typeface.DEFAULT, demonstration
+                ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
+        binding.otpMessage.setTextSize(demonstration ? 16 : 14);
     }
 
     private void showOtpStep(TransferDraft draft) {

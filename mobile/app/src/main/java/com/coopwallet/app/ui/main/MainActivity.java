@@ -41,6 +41,7 @@ public class MainActivity extends BaseActivity {
     private MovementAdapter movementAdapter;
     private AccountSpinnerAdapter accountAdapter;
     private boolean balanceVisible = true;
+    private boolean personalRole = true;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -56,8 +57,11 @@ public class MainActivity extends BaseActivity {
         setupActions();
         setupAccountSpinner();
         observe();
-        binding.swipeRefresh.setOnRefreshListener(viewModel::load);
-        viewModel.load();
+        binding.swipeRefresh.setOnRefreshListener(() -> {
+            if (personalRole) viewModel.load();
+            else binding.swipeRefresh.setRefreshing(false);
+        });
+        if (personalRole) viewModel.load();
     }
 
     private void setupToolbar() {
@@ -86,23 +90,32 @@ public class MainActivity extends BaseActivity {
         header.role.setText(Roles.label(role));
 
         boolean admin = Roles.isAdmin(role);
-        boolean socio = Roles.SOCIO.equals(role);
-        setMenuVisible(R.id.nav_movements, true);
-        setMenuVisible(R.id.nav_transfer, !admin);
-        setMenuVisible(R.id.nav_history, !admin);
-        setMenuVisible(R.id.nav_loans, !admin);
+        boolean official = Roles.OFICIAL.equals(role);
+        personalRole = Roles.SOCIO.equals(role);
+        setMenuVisible(R.id.nav_movements, personalRole);
+        setMenuVisible(R.id.nav_transfer, personalRole);
+        setMenuVisible(R.id.nav_history, personalRole);
+        setMenuVisible(R.id.nav_loans, personalRole);
         setMenuVisible(R.id.nav_requests, !admin);
         binding.navView.getMenu().setGroupVisible(R.id.group_admin, admin);
-        binding.navView.getMenu().findItem(R.id.nav_requests).setTitle(role.equals(Roles.OFICIAL) ? "Revisar solicitudes" : getString(R.string.requests));
+        binding.navView.getMenu().findItem(R.id.nav_requests).setTitle(official ? "Revisar solicitudes" : getString(R.string.requests));
         binding.navView.getMenu().findItem(R.id.nav_home).setChecked(true);
 
-        binding.quickTitle.setText(admin ? "Administración" : getString(R.string.quick_actions));
-        binding.quickRowOne.setVisibility(admin ? View.GONE : View.VISIBLE);
+        binding.balanceCard.setVisibility(personalRole ? View.VISIBLE : View.GONE);
+        binding.movementsSection.setVisibility(personalRole ? View.VISIBLE : View.GONE);
+        binding.roleInfo.setVisibility(personalRole ? View.GONE : View.VISIBLE);
+        binding.roleInfo.setText(admin
+                ? "Administra socios, bloqueos y transacciones desde las opciones de abajo."
+                : "Revisa y decide las solicitudes de crédito de los socios.");
+        binding.swipeRefresh.setEnabled(personalRole);
+
+        binding.quickTitle.setText(admin ? "Administración" : official ? "Gestión de créditos" : getString(R.string.quick_actions));
+        binding.quickRowOne.setVisibility(personalRole ? View.VISIBLE : View.GONE);
         binding.actionRequests.setVisibility(admin ? View.GONE : View.VISIBLE);
         binding.quickRowTwo.setVisibility(View.VISIBLE);
         binding.actionMembers.setVisibility(admin ? View.VISIBLE : View.GONE);
         binding.actionReport.setVisibility(admin ? View.VISIBLE : View.GONE);
-        if (socio) binding.roleBadge.setText("Socio · Banca cooperativa");
+        if (personalRole) binding.roleBadge.setText("Socio · Banca cooperativa");
         binding.actionTransfer.setContentDescription(getString(R.string.transfer));
         binding.actionLoans.setContentDescription(getString(R.string.loans));
         binding.actionRequests.setContentDescription(getString(R.string.requests));
