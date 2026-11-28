@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="200" viewBox="0 0 640 200" role="img" aria-labelledby="title desc">
+<title id="title">Logotipo de CoopWallet</title>
+<desc id="desc">Logotipo original de proyecto; no es un emblema universitario.</desc>
+<defs>
+  <style>text { font-family: Arial, Helvetica, sans-serif; } .muted { fill: #5B6B7C; } .small { font-size: 18px; } .tiny { font-size: 15px; }</style>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#007F7B"/></marker>
+  <marker id="arrowNavy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0B1F3A"/></marker>
+  <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1F3A"/><stop offset="1" stop-color="#007F7B"/></linearGradient>
+  
+</defs>
+<rect x="8" y="8" width="624" height="184" rx="30" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" /><rect x="30" y="30" width="136" height="136" rx="32" fill="url(#brand)" stroke="url(#brand)" stroke-width="2" /><path d="M64 76 H128 Q146 76 146 94 V128 Q146 146 128 146 H78 Q60 146 60 128 V104 Q60 86 78 86 H124" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/><path d="M76 104 H126" stroke="#D6A94C" stroke-width="10" stroke-linecap="round"/><text x="194" y="105" font-size="58" fill="#0B1F3A" font-weight="700" text-anchor="start" >CoopWallet</text><text x="198" y="143" font-size="23" fill="#5B6B7C" font-weight="400" text-anchor="start" >Billetera cooperativa</text>
+</svg>
