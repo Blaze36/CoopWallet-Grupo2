@@ -8,18 +8,18 @@ import java.util.Locale;
 public final class Money {
     private static final DecimalFormat FORMAT;
     static {
-        DecimalFormatSymbols symbols = new DecimalFormatSymbols(new Locale("es", "EC"));
-        symbols.setCurrencySymbol("$");
+        DecimalFormatSymbols symbols = new DecimalFormatSymbols(new Locale("es", "HN"));
+        symbols.setCurrencySymbol("L");
         symbols.setDecimalSeparator(',');
         symbols.setGroupingSeparator('.');
-        FORMAT = new DecimalFormat("$ #,##0.00", symbols);
+        FORMAT = new DecimalFormat("'L' #,##0.00", symbols);
     }
     private Money() { }
     public static String format(double value) { return FORMAT.format(value); }
     public static String format(BigDecimal value) { return FORMAT.format(value); }
     public static Double parse(String input) {
         if (input == null) return null;
-        String value = input.replace("$", "").replace(" ", "").trim();
+        String value = input.replace("$", "").replace("L", "").replace("l", "").replace(" ", "").trim();
         if (value.isEmpty()) return null;
         int comma = value.lastIndexOf(',');
         int dot = value.lastIndexOf('.');

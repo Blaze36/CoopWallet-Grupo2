@@ -96,7 +96,7 @@ public final class ApiMapper {
             String value;
             if (element.isJsonPrimitive()) value = element.getAsString();
             else value = element.getAsJsonObject().toString();
-            value = value.replace("$", "").replace(" ", "").trim();
+            value = value.replace("$", "").replace("L", "").replace("l", "").replace(" ", "").trim();
             if (value.contains(",") && value.contains(".")) value = value.replace(",", "");
             else if (value.contains(",")) value = value.replace(",", ".");
             return new BigDecimal(value);

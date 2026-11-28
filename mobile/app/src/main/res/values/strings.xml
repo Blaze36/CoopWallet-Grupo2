@@ -32,7 +32,9 @@
     <string name="notifications">Notificaciones</string>
     <string name="members">Socios</string>
     <string name="transaction_report">Reporte de transacciones</string>
+    <string name="report">Reporte</string>
     <string name="profile">Mi perfil</string>
+    <string name="profile_tab">Perfil</string>
     <string name="logout">Cerrar sesión</string>
     <string name="available_balance">Saldo disponible</string>
     <string name="account">Cuenta</string>
@@ -104,7 +106,7 @@
     <string name="menu">Abrir menú</string>
     <string name="show_password">Mostrar contraseña</string>
     <string name="hide_password">Ocultar contraseña</string>
-    <string name="currency_symbol">$</string>
+    <string name="currency_symbol">L</string>
     <string name="month_short">meses</string>
     <string name="income">Ingresos</string>
     <string name="expenses">Gastos</string>

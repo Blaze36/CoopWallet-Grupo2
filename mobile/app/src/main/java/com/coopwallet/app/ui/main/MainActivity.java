@@ -1,6 +1,7 @@
 package com.coopwallet.app.ui.main;
 
 import android.os.Bundle;
+import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.AdapterView;
@@ -54,6 +55,7 @@ public class MainActivity extends BaseActivity {
         binding.movementsRecycler.setAdapter(movementAdapter);
         setupToolbar();
         setupUserAndRole();
+        setupBottomNavigation();
         setupActions();
         setupAccountSpinner();
         observe();
@@ -127,11 +129,38 @@ public class MainActivity extends BaseActivity {
         binding.actionRequests.setContentDescription(getString(R.string.requests));
         binding.actionMembers.setContentDescription(getString(R.string.members));
         binding.actionReport.setContentDescription(getString(R.string.transaction_report));
+        configureBottomNavigation(role);
+    }
+
+    private void configureBottomNavigation(String role) {
+        Menu menu = binding.bottomNavigation.getMenu();
+        setBottomMenuVisible(menu, R.id.nav_movements, personalRole);
+        setBottomMenuVisible(menu, R.id.nav_transfer, personalRole);
+        setBottomMenuVisible(menu, R.id.nav_loans, personalRole);
+        setBottomMenuVisible(menu, R.id.nav_requests, Roles.OFICIAL.equals(role));
+        setBottomMenuVisible(menu, R.id.nav_members, Roles.isAdmin(role));
+        setBottomMenuVisible(menu, R.id.nav_transactions, Roles.isAdmin(role));
+        setBottomMenuVisible(menu, R.id.nav_notifications, !personalRole);
+        setBottomMenuVisible(menu, R.id.nav_profile, true);
+        setBottomMenuVisible(menu, R.id.nav_home, true);
+        binding.bottomNavigation.setSelectedItemId(R.id.nav_home);
+    }
+
+    private void setupBottomNavigation() {
+        binding.bottomNavigation.setOnItemSelectedListener(this::navigate);
+        binding.bottomNavigation.setOnItemReselectedListener(item -> {
+            if (item.getItemId() == R.id.nav_home) binding.homeScroll.smoothScrollTo(0, 0);
+        });
+    }
+
+    private void setBottomMenuVisible(Menu menu, int id, boolean visible) {
+        MenuItem item = menu.findItem(id);
+        if (item != null) item.setVisible(visible);
     }
 
     private boolean navigate(@NonNull MenuItem item) {
         int id = item.getItemId();
-        if (id == R.id.nav_home) { }
+        if (id == R.id.nav_home) binding.homeScroll.smoothScrollTo(0, 0);
         else if (id == R.id.nav_movements) launch(MovementsActivity.class);
         else if (id == R.id.nav_transfer) launch(TransferActivity.class);
         else if (id == R.id.nav_history) launch(TransferHistoryActivity.class);
@@ -142,6 +171,8 @@ public class MainActivity extends BaseActivity {
         else if (id == R.id.nav_notifications) launch(NotificationsActivity.class);
         else if (id == R.id.nav_profile) launch(ProfileActivity.class);
         else if (id == R.id.nav_logout) { authViewModel.logout(); return true; }
+        MenuItem drawerItem = binding.navView.getMenu().findItem(id);
+        if (drawerItem != null && drawerItem.isVisible()) drawerItem.setChecked(true);
         binding.drawerLayout.closeDrawers();
         return true;
     }
@@ -161,7 +192,7 @@ public class MainActivity extends BaseActivity {
         binding.seeAll.setOnClickListener(view -> launch(MovementsActivity.class));
         binding.balanceVisibility.setOnClickListener(view -> {
             balanceVisible = !balanceVisible;
-            binding.balance.setText(balanceVisible ? Money.format(totalBalance()) : "$ ••••••");
+            binding.balance.setText(balanceVisible ? Money.format(totalBalance()) : "L ••••••");
             binding.balanceVisibility.setImageResource(balanceVisible ? R.drawable.ic_visibility : R.drawable.ic_lock);
             binding.balanceVisibility.setContentDescription(getString(balanceVisible ? R.string.hide_password : R.string.show_password));
         });
@@ -186,12 +217,12 @@ public class MainActivity extends BaseActivity {
                 accountAdapter = new AccountSpinnerAdapter(this, accounts);
                 binding.accountSpinner.setAdapter(accountAdapter);
                 if (!accounts.isEmpty()) viewModel.selectedAccount.setValue(accounts.get(0));
-                binding.balance.setText(balanceVisible ? Money.format(totalBalance()) : "$ ••••••");
+                binding.balance.setText(balanceVisible ? Money.format(totalBalance()) : "L ••••••");
                 binding.accountSpinner.setEnabled(!accounts.isEmpty());
             } else if (state.status == UiState.Status.ERROR) showError(state.error);
         });
         viewModel.selectedAccount.observe(this, account -> {
-            if (account != null) binding.balance.setText(balanceVisible ? Money.format(account.saldo) : "$ ••••••");
+            if (account != null) binding.balance.setText(balanceVisible ? Money.format(account.saldo) : "L ••••••");
         });
         viewModel.getMovements().observe(this, state -> {
             if (state == null) return;

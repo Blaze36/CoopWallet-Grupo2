@@ -9,5 +9,7 @@ public class MoneyTest {
         assertEquals(1234.56, Money.parse("1.234,56"), 0.001);
         assertEquals(1234.56, Money.parse("1,234.56"), 0.001);
         assertEquals(42.5, Money.parse("$ 42,50"), 0.001);
+        assertEquals(42.5, Money.parse("L 42,50"), 0.001);
+        assertEquals("L 1.234,56", Money.format(1234.56));
     }
 }

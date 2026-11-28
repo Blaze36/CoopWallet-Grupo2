@@ -91,7 +91,7 @@
                         android:text="@string/enter_member_account" android:textColor="@color/brand_muted" android:textSize="12sp" />
                     <com.google.android.material.textfield.TextInputLayout android:id="@+id/amountLayout"
                         style="@style/Widget.CoopWallet.Input" android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:layout_marginTop="18dp" android:hint="@string/amount" app:prefixText="$ ">
+                        android:layout_marginTop="18dp" android:hint="@string/amount" app:prefixText="L ">
                         <com.google.android.material.textfield.TextInputEditText android:id="@+id/amount"
                             android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:maxLines="1" />
                     </com.google.android.material.textfield.TextInputLayout>

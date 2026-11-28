@@ -61,7 +61,7 @@ Si falta alguna variable se genera un release **sin firmar**. `*.jks`, `*.keysto
 - `Administrador`: listado/búsqueda de socios, bloqueo/desbloqueo y reporte agregado de transacciones.
 - Notificaciones locales del sistema y bandeja in-app inmediata después de operaciones exitosas.
 - Desbloqueo con `BiometricPrompt`; permiso de notificaciones solicitado en Android 13+.
-- Interfaz premium con ilustraciones vectoriales originales, tarjetas elevadas, estados vacíos, resumen financiero y navegación según rol.
+- Interfaz premium con ilustraciones vectoriales originales, tarjetas elevadas, estados vacíos, resumen financiero y navegación inferior según rol; el drawer queda como navegación secundaria.
 - Icono adaptativo, colores de marca, etiquetas de accesibilidad y navegación según rol.
 - La variante debug muestra **Usar demostración** para cargar el socio demo y la URL configurada; las credenciales demo no se incluyen en los recursos de release.
 
